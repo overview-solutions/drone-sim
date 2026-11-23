@@ -1,0 +1,5976 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "STRUCTURE_NUMBER": "1003-333",
+        "STRUCTURE_TYPE": "6",
+        "LINE": "295982",
+        "ORIENTATION": 132.89999389648438,
+        "STANDARD": "T1VBG-RC",
+        "DESKV": "765",
+        "MI_SYMBOLOGY": "Symbol(33,0,12,\"MapInfo Symbols\",0,-42.90)",
+        "layer": "structure",
+        "observed_top_above_takeoff_ft": 150.42376312335955,
+        "height_source": "Named STR1/STR2 height observations from earlier read of WV WYOM - live mission South line.json; takeoff relative",
+        "circuitId": "295982",
+        "tower_height_above_takeoff_m": 45.84916299999999,
+        "ground_height_above_takeoff_m": 0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67531688907275,
+          37.65587956214841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "STRUCTURE_NUMBER": "1003-332",
+        "STRUCTURE_TYPE": "6",
+        "LINE": "295982",
+        "ORIENTATION": 134.91000366210938,
+        "STANDARD": "T1FBG",
+        "DESKV": "765",
+        "MI_SYMBOLOGY": "Symbol(33,0,12,\"MapInfo Symbols\",0,-44.91)",
+        "layer": "structure",
+        "observed_top_above_takeoff_ft": 153.81343832020997,
+        "height_source": "Named STR1/STR2 height observations from earlier read of WV WYOM - live mission South line.json; takeoff relative",
+        "circuitId": "295982",
+        "tower_height_above_takeoff_m": 46.882336,
+        "ground_height_above_takeoff_m": 0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6719639034381,
+          37.65377221232205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "dock_lookahead",
+        "zoom": 1,
+        "heading_radians": 2.243344345020024,
+        "pitch_degrees": -4.946850187762048,
+        "order": 1,
+        "mission_waypoint": 1,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "framing_targets": [
+          [
+            -81.67531688907275,
+            37.65587956214841
+          ]
+        ],
+        "height_above_takeoff_m": 76.2,
+        "target_coordinates": [
+          -81.67531688907275,
+          37.65587956214841
+        ],
+        "target_height_above_takeoff_m": 39.75316299999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67905449999999,
+          37.658236099999996,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "next_tower_departure_zoom",
+        "zoom": 2,
+        "heading_radians": 2.243344345020024,
+        "pitch_degrees": -4.946850187762048,
+        "order": 2,
+        "mission_waypoint": 2,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "framing_targets": [
+          [
+            -81.67531688907275,
+            37.65587956214841
+          ]
+        ],
+        "height_above_takeoff_m": 76.2,
+        "target_coordinates": [
+          -81.67531688907275,
+          37.65587956214841
+        ],
+        "target_height_above_takeoff_m": 39.75316299999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67905449999999,
+          37.658236099999996,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": 0.7487461425791255,
+        "pitch_degrees": -14.036243467926466,
+        "order": 3,
+        "mission_waypoint": 4,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 42.801162999999995,
+        "attachment": "outside-right",
+        "target_coordinates": [
+          -81.67541812520749,
+          37.65579331528173
+        ],
+        "target_height_above_takeoff_m": 39.753162999999994
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67551229835607,
+          37.6557130856383,
+          42.801162999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "shield_wire",
+        "zoom": 1,
+        "heading_radians": 2.3195424693740203,
+        "pitch_degrees": -90,
+        "order": 4,
+        "mission_waypoint": 5,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "shield-right",
+        "target_coordinates": [
+          -81.67539929057776,
+          37.65580936121041
+        ],
+        "target_height_above_takeoff_m": 45.84916299999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67539929057776,
+          37.65580936121041,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": 2.3195424693740203,
+        "pitch_degrees": -90,
+        "order": 5,
+        "mission_waypoint": 6,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "center-phase",
+        "target_coordinates": [
+          -81.67531688907275,
+          37.65587956214841
+        ],
+        "target_height_above_takeoff_m": 39.753162999999994
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67531688907275,
+          37.65587956214841,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "shield_wire",
+        "zoom": 1,
+        "heading_radians": 2.3195424693740203,
+        "pitch_degrees": -90,
+        "order": 6,
+        "mission_waypoint": 7,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "shield-left",
+        "target_coordinates": [
+          -81.67523448756774,
+          37.655949763086404
+        ],
+        "target_height_above_takeoff_m": 45.84916299999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67523448756774,
+          37.655949763086404,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-333",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": -2.3928465110106676,
+        "pitch_degrees": -14.036243467926466,
+        "order": 7,
+        "mission_waypoint": 9,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 42.801162999999995,
+        "attachment": "outside-left",
+        "target_coordinates": [
+          -81.67521565293801,
+          37.655965809015086
+        ],
+        "target_height_above_takeoff_m": 39.753162999999994
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67512147978942,
+          37.656046038658516,
+          42.801162999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "next_span_departure",
+        "zoom": 1,
+        "heading_radians": 2.30890070760285,
+        "pitch_degrees": -0.3068794378227074,
+        "order": 8,
+        "mission_waypoint": 10,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "framing_targets": [
+          [
+            -81.6719639034381,
+            37.65377221232205
+          ]
+        ],
+        "height_above_takeoff_m": 42.801162999999995,
+        "target_coordinates": [
+          -81.6719639034381,
+          37.65377221232205
+        ],
+        "target_height_above_takeoff_m": 40.786336000000006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67512147978942,
+          37.656046038658516,
+          42.801162999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "next_tower_departure_zoom",
+        "zoom": 2,
+        "heading_radians": 2.30890070760285,
+        "pitch_degrees": -0.3068794378227074,
+        "order": 9,
+        "mission_waypoint": 11,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "framing_targets": [
+          [
+            -81.6719639034381,
+            37.65377221232205
+          ]
+        ],
+        "height_above_takeoff_m": 42.801162999999995,
+        "target_coordinates": [
+          -81.6719639034381,
+          37.65377221232205
+        ],
+        "target_height_above_takeoff_m": 40.786336000000006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67512147978942,
+          37.656046038658516,
+          42.801162999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": 0.7838274309865222,
+        "pitch_degrees": -14.036243467926477,
+        "order": 10,
+        "mission_waypoint": 16,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 43.834336,
+        "attachment": "outside-right",
+        "target_coordinates": [
+          -81.67206889836342,
+          37.65368882955313
+        ],
+        "target_height_above_takeoff_m": 40.786336
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6721665680614,
+          37.653611264186694,
+          43.834336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "shield_wire",
+        "zoom": 1,
+        "heading_radians": 2.354623757781416,
+        "pitch_degrees": -90,
+        "order": 11,
+        "mission_waypoint": 17,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "shield-right",
+        "target_coordinates": [
+          -81.67204936442383,
+          37.65370434262642
+        ],
+        "target_height_above_takeoff_m": 46.882336
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67204936442383,
+          37.65370434262642,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": 2.354623757781416,
+        "pitch_degrees": -90,
+        "order": 12,
+        "mission_waypoint": 18,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "center-phase",
+        "target_coordinates": [
+          -81.6719639034381,
+          37.65377221232205
+        ],
+        "target_height_above_takeoff_m": 40.786336
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6719639034381,
+          37.65377221232205,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "shield_wire",
+        "zoom": 1,
+        "heading_radians": 2.354623757781416,
+        "pitch_degrees": -90,
+        "order": 13,
+        "mission_waypoint": 19,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 62.484,
+        "attachment": "shield-left",
+        "target_coordinates": [
+          -81.67187844245237,
+          37.65384008201769
+        ],
+        "target_height_above_takeoff_m": 46.882336
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67187844245237,
+          37.65384008201769,
+          62.484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "photo",
+        "structure": "1003-332",
+        "pass": "single",
+        "view": "phase_attachment",
+        "zoom": 1,
+        "heading_radians": -2.357765222603271,
+        "pitch_degrees": -14.036243467926477,
+        "order": 14,
+        "mission_waypoint": 21,
+        "orientation_source": "Circuit orientation; assumed horizontal attachments",
+        "height_above_takeoff_m": 43.834336,
+        "attachment": "outside-left",
+        "target_coordinates": [
+          -81.67185890851277,
+          37.653855595090974
+        ],
+        "target_height_above_takeoff_m": 40.786336
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6717612388148,
+          37.65393316045741,
+          43.834336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67551229835607,
+            37.6557130856383,
+            42.801162999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            62.484
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67512147978942,
+            37.656046038658516,
+            42.801162999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6721665680614,
+            37.653611264186694,
+            43.834336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            62.484
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "phase_stack",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6717612388148,
+            37.65393316045741,
+            43.834336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532247260749,
+            37.655918030913135,
+            0
+          ],
+          [
+            -81.67526829863898,
+            37.6558839826005,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/0/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67526829863898,
+            37.6558839826005,
+            0
+          ],
+          [
+            -81.675311305538,
+            37.65584109338368,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/0/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.675311305538,
+            37.65584109338368,
+            0
+          ],
+          [
+            -81.67536547950651,
+            37.65587514169631,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/0/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67536547950651,
+            37.65587514169631,
+            0
+          ],
+          [
+            -81.67532247260749,
+            37.655918030913135,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ],
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532247260749,
+            37.655918030913135,
+            0
+          ],
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532247260749,
+            37.655918030913135,
+            0
+          ],
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67526829863898,
+            37.6558839826005,
+            0
+          ],
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ],
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67526829863898,
+            37.6558839826005,
+            0
+          ],
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67526829863898,
+            37.6558839826005,
+            0
+          ],
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.675311305538,
+            37.65584109338368,
+            0
+          ],
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ],
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.675311305538,
+            37.65584109338368,
+            0
+          ],
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.675311305538,
+            37.65584109338368,
+            0
+          ],
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67536547950651,
+            37.65587514169631,
+            0
+          ],
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ],
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67536547950651,
+            37.65587514169631,
+            0
+          ],
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67536547950651,
+            37.65587514169631,
+            0
+          ],
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532247260749,
+            37.655918030913135,
+            0
+          ],
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ],
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ],
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ],
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ],
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ],
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ],
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67527801672573,
+            37.65588309851008,
+            11.462290749999998
+          ],
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ],
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ],
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ],
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531242224494,
+            37.65584878713663,
+            11.462290749999998
+          ],
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ],
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ],
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ],
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67535576141977,
+            37.65587602578673,
+            11.462290749999998
+          ],
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67532135590055,
+            37.655910337160186,
+            11.462290749999998
+          ],
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ],
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ],
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ],
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ],
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ],
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ],
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67528773481249,
+            37.65588221441966,
+            22.924581499999995
+          ],
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ],
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ],
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ],
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753135389519,
+            37.65585648088957,
+            22.924581499999995
+          ],
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ],
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ],
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ],
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67534604333301,
+            37.65587690987715,
+            22.924581499999995
+          ],
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753202391936,
+            37.655902643407245,
+            22.924581499999995
+          ],
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753180057797,
+            37.655887255901355,
+            45.84916299999999
+          ],
+          [
+            -81.67530717098599,
+            37.655880446238825,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ],
+          [
+            -81.6753180057797,
+            37.655887255901355,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ],
+          [
+            -81.67530717098599,
+            37.655880446238825,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ],
+          [
+            -81.6753180057797,
+            37.655887255901355,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67530717098599,
+            37.655880446238825,
+            45.84916299999999
+          ],
+          [
+            -81.67531577236579,
+            37.65587186839546,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ],
+          [
+            -81.67530717098599,
+            37.655880446238825,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67529745289924,
+            37.655881330329244,
+            34.386872249999996
+          ],
+          [
+            -81.67531577236579,
+            37.65587186839546,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ],
+          [
+            -81.67530717098599,
+            37.655880446238825,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531577236579,
+            37.65587186839546,
+            45.84916299999999
+          ],
+          [
+            -81.6753266071595,
+            37.65587867805799,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ],
+          [
+            -81.67531577236579,
+            37.65587186839546,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531465565885,
+            37.65586417464252,
+            34.386872249999996
+          ],
+          [
+            -81.6753266071595,
+            37.65587867805799,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ],
+          [
+            -81.67531577236579,
+            37.65587186839546,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/tie/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6753266071595,
+            37.65587867805799,
+            45.84916299999999
+          ],
+          [
+            -81.6753180057797,
+            37.655887255901355,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/leg/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ],
+          [
+            -81.6753266071595,
+            37.65587867805799,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceA/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67533632524625,
+            37.65587779396757,
+            34.386872249999996
+          ],
+          [
+            -81.6753180057797,
+            37.655887255901355,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/braceB/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531912248664,
+            37.6558949496543,
+            34.386872249999996
+          ],
+          [
+            -81.6753266071595,
+            37.65587867805799,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/arm/-1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": -1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            40.97236299999999
+          ],
+          [
+            -81.67522442423986,
+            37.655971773964566,
+            40.97236299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/insulator/-1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": -1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67522442423986,
+            37.655971773964566,
+            40.97236299999999
+          ],
+          [
+            -81.67522442423986,
+            37.655971773964566,
+            39.75316299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/arm/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            40.97236299999999
+          ],
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            40.97236299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/insulator/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            40.97236299999999
+          ],
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            39.75316299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/arm/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            40.97236299999999
+          ],
+          [
+            -81.67540935390564,
+            37.65578735033225,
+            40.97236299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/insulator/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333",
+        "phase": "A",
+        "side": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67540935390564,
+            37.65578735033225,
+            40.97236299999999
+          ],
+          [
+            -81.67540935390564,
+            37.65578735033225,
+            39.75316299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/shield/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldSupport",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            44.34916299999999
+          ],
+          [
+            -81.67524162699947,
+            37.65595461827784,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333/shield/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldSupport",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-333"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            44.34916299999999
+          ],
+          [
+            -81.67539215114603,
+            37.655804506018974,
+            45.84916299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196948697284,
+            37.65381068108678,
+            0
+          ],
+          [
+            -81.67191531300433,
+            37.65377663277415,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/0/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67191531300433,
+            37.65377663277415,
+            0
+          ],
+          [
+            -81.67195831990335,
+            37.653733743557325,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/0/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67195831990335,
+            37.653733743557325,
+            0
+          ],
+          [
+            -81.67201249387186,
+            37.65376779186996,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/0/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67201249387186,
+            37.65376779186996,
+            0
+          ],
+          [
+            -81.67196948697284,
+            37.65381068108678,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ],
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196948697284,
+            37.65381068108678,
+            0
+          ],
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196948697284,
+            37.65381068108678,
+            0
+          ],
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67191531300433,
+            37.65377663277415,
+            0
+          ],
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ],
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67191531300433,
+            37.65377663277415,
+            0
+          ],
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67191531300433,
+            37.65377663277415,
+            0
+          ],
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/1/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67195831990335,
+            37.653733743557325,
+            0
+          ],
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ],
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67195831990335,
+            37.653733743557325,
+            0
+          ],
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67195831990335,
+            37.653733743557325,
+            0
+          ],
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/1/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67201249387186,
+            37.65376779186996,
+            0
+          ],
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ],
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67201249387186,
+            37.65376779186996,
+            0
+          ],
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67201249387186,
+            37.65376779186996,
+            0
+          ],
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/1/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196948697284,
+            37.65381068108678,
+            0
+          ],
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ],
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ],
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ],
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/2/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ],
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ],
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ],
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67192503109108,
+            37.65377574868373,
+            11.720584
+          ],
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/2/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ],
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ],
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ],
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719594366103,
+            37.65374143731027,
+            11.720584
+          ],
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/2/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ],
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ],
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ],
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67200277578512,
+            37.65376867596038,
+            11.720584
+          ],
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/2/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719683702659,
+            37.65380298733383,
+            11.720584
+          ],
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ],
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ],
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ],
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/3/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ],
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ],
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ],
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67193474917784,
+            37.65377486459331,
+            23.441168
+          ],
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/3/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ],
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ],
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ],
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196055331725,
+            37.653749131063215,
+            23.441168
+          ],
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/3/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ],
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ],
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ],
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67199305769836,
+            37.6537695600508,
+            23.441168
+          ],
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/3/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196725355895,
+            37.65379529358089,
+            23.441168
+          ],
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196502014505,
+            37.653779906075,
+            46.882336
+          ],
+          [
+            -81.67195418535134,
+            37.65377309641247,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ],
+          [
+            -81.67196502014505,
+            37.653779906075,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ],
+          [
+            -81.67195418535134,
+            37.65377309641247,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/4/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ],
+          [
+            -81.67196502014505,
+            37.653779906075,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67195418535134,
+            37.65377309641247,
+            46.882336
+          ],
+          [
+            -81.67196278673114,
+            37.653764518569105,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ],
+          [
+            -81.67195418535134,
+            37.65377309641247,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719444672646,
+            37.65377398050289,
+            35.161752
+          ],
+          [
+            -81.67196278673114,
+            37.653764518569105,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/4/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ],
+          [
+            -81.67195418535134,
+            37.65377309641247,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196278673114,
+            37.653764518569105,
+            46.882336
+          ],
+          [
+            -81.67197362152486,
+            37.653771328231635,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ],
+          [
+            -81.67196278673114,
+            37.653764518569105,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719616700242,
+            37.65375682481616,
+            35.161752
+          ],
+          [
+            -81.67197362152486,
+            37.653771328231635,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/4/2",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ],
+          [
+            -81.67196278673114,
+            37.653764518569105,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/tie/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67197362152486,
+            37.653771328231635,
+            46.882336
+          ],
+          [
+            -81.67196502014505,
+            37.653779906075,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/leg/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ],
+          [
+            -81.67197362152486,
+            37.653771328231635,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceA/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719833396116,
+            37.653770444141216,
+            35.161752
+          ],
+          [
+            -81.67196502014505,
+            37.653779906075,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/braceB/4/3",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "StructureMember",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67196613685199,
+            37.65378759982794,
+            35.161752
+          ],
+          [
+            -81.67197362152486,
+            37.653771328231635,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/arm/-1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": -1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            42.005536000000006
+          ],
+          [
+            -81.67187143860521,
+            37.65386442413821,
+            42.005536000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/insulator/-1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": -1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67187143860521,
+            37.65386442413821,
+            42.005536000000006
+          ],
+          [
+            -81.67187143860521,
+            37.65386442413821,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/arm/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            42.005536000000006
+          ],
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            42.005536000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/insulator/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            42.005536000000006
+          ],
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/arm/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Crossarm",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            42.005536000000006
+          ],
+          [
+            -81.67205636827099,
+            37.653680000505894,
+            42.005536000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/insulator/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "Insulator",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332",
+        "phase": "A",
+        "side": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67205636827099,
+            37.653680000505894,
+            42.005536000000006
+          ],
+          [
+            -81.67205636827099,
+            37.653680000505894,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/shield/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldSupport",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            45.382336
+          ],
+          [
+            -81.67188864136482,
+            37.653847268451486,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-332/shield/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldSupport",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "structure": "1003-332"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            45.382336
+          ],
+          [
+            -81.67203916551138,
+            37.65369715619262,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333-1003-332/phase/-1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "PhaseConductor",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "sag_model": "Parabolic small-sag approximation",
+        "sag_assumption_ft": 24.757171952008502,
+        "connectivity": "Modeled corresponding attachments; not verified utility topology"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67522442423986,
+            37.655971773964566,
+            39.75316299999999
+          ],
+          [
+            -81.67511964343878,
+            37.655905919282496,
+            38.87167791273382
+          ],
+          [
+            -81.6750148626377,
+            37.65584006460042,
+            38.04914584117838
+          ],
+          [
+            -81.67491008183661,
+            37.65577420991835,
+            37.28556678533366
+          ],
+          [
+            -81.67480530103553,
+            37.65570835523627,
+            36.580940745199655
+          ],
+          [
+            -81.67470052023445,
+            37.6556425005542,
+            35.93526772077637
+          ],
+          [
+            -81.67459573943337,
+            37.655576645872124,
+            35.34854771206381
+          ],
+          [
+            -81.67449095863228,
+            37.65551079119005,
+            34.82078071906197
+          ],
+          [
+            -81.6743861778312,
+            37.655444936507976,
+            34.35196674177085
+          ],
+          [
+            -81.67428139703011,
+            37.655379081825906,
+            33.942105780190445
+          ],
+          [
+            -81.67417661622903,
+            37.65531322714383,
+            33.591197834320766
+          ],
+          [
+            -81.67407183542795,
+            37.65524737246176,
+            33.2992429041618
+          ],
+          [
+            -81.67396705462687,
+            37.65518151777968,
+            33.06624098971356
+          ],
+          [
+            -81.67386227382579,
+            37.65511566309761,
+            32.89219209097604
+          ],
+          [
+            -81.67375749302471,
+            37.655049808415534,
+            32.77709620794924
+          ],
+          [
+            -81.67365271222361,
+            37.65498395373346,
+            32.720953340633166
+          ],
+          [
+            -81.67354793142253,
+            37.65491809905139,
+            32.7237634890278
+          ],
+          [
+            -81.67344315062145,
+            37.654852244369316,
+            32.78552665313317
+          ],
+          [
+            -81.67333836982037,
+            37.654786389687246,
+            32.906242832949246
+          ],
+          [
+            -81.67323358901929,
+            37.65472053500517,
+            33.08591202847605
+          ],
+          [
+            -81.67312880821821,
+            37.6546546803231,
+            33.32453423971357
+          ],
+          [
+            -81.67302402741713,
+            37.65458882564102,
+            33.62210946666181
+          ],
+          [
+            -81.67291924661605,
+            37.65452297095895,
+            33.97863770932078
+          ],
+          [
+            -81.67281446581495,
+            37.65445711627687,
+            34.39411896769046
+          ],
+          [
+            -81.67270968501387,
+            37.6543912615948,
+            34.868553241770854
+          ],
+          [
+            -81.67260490421279,
+            37.654325406912726,
+            35.401940531561976
+          ],
+          [
+            -81.67250012341171,
+            37.654259552230656,
+            35.99428083706382
+          ],
+          [
+            -81.67239534261063,
+            37.65419369754858,
+            36.64557415827638
+          ],
+          [
+            -81.67229056180955,
+            37.65412784286651,
+            37.355820495199666
+          ],
+          [
+            -81.67218578100847,
+            37.65406198818443,
+            38.12501984783367
+          ],
+          [
+            -81.67208100020738,
+            37.65399613350236,
+            38.953172216178395
+          ],
+          [
+            -81.67197621940629,
+            37.65393027882028,
+            39.84027760023384
+          ],
+          [
+            -81.67187143860521,
+            37.65386442413821,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333-1003-332/phase/0/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "PhaseConductor",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "sag_model": "Parabolic small-sag approximation",
+        "sag_assumption_ft": 24.757171952008502,
+        "connectivity": "Modeled corresponding attachments; not verified utility topology"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            39.75316299999999
+          ],
+          [
+            -81.67521210827167,
+            37.655813707466336,
+            38.87167791273382
+          ],
+          [
+            -81.67510732747058,
+            37.65574785278426,
+            38.04914584117838
+          ],
+          [
+            -81.6750025466695,
+            37.65568199810219,
+            37.28556678533366
+          ],
+          [
+            -81.67489776586841,
+            37.65561614342011,
+            36.580940745199655
+          ],
+          [
+            -81.67479298506733,
+            37.65555028873804,
+            35.93526772077637
+          ],
+          [
+            -81.67468820426625,
+            37.655484434055964,
+            35.34854771206381
+          ],
+          [
+            -81.67458342346517,
+            37.655418579373894,
+            34.82078071906197
+          ],
+          [
+            -81.67447864266408,
+            37.65535272469182,
+            34.35196674177085
+          ],
+          [
+            -81.674373861863,
+            37.655286870009746,
+            33.942105780190445
+          ],
+          [
+            -81.67426908106192,
+            37.65522101532767,
+            33.591197834320766
+          ],
+          [
+            -81.67416430026084,
+            37.6551551606456,
+            33.2992429041618
+          ],
+          [
+            -81.67405951945975,
+            37.65508930596352,
+            33.06624098971356
+          ],
+          [
+            -81.67395473865867,
+            37.65502345128145,
+            32.89219209097604
+          ],
+          [
+            -81.67384995785758,
+            37.654957596599374,
+            32.77709620794924
+          ],
+          [
+            -81.6737451770565,
+            37.654891741917304,
+            32.720953340633166
+          ],
+          [
+            -81.67364039625542,
+            37.65482588723523,
+            32.7237634890278
+          ],
+          [
+            -81.67353561545434,
+            37.654760032553156,
+            32.78552665313317
+          ],
+          [
+            -81.67343083465326,
+            37.654694177871086,
+            32.906242832949246
+          ],
+          [
+            -81.67332605385218,
+            37.65462832318901,
+            33.08591202847605
+          ],
+          [
+            -81.6732212730511,
+            37.65456246850694,
+            33.32453423971357
+          ],
+          [
+            -81.67311649225,
+            37.65449661382486,
+            33.62210946666181
+          ],
+          [
+            -81.67301171144892,
+            37.65443075914279,
+            33.97863770932078
+          ],
+          [
+            -81.67290693064784,
+            37.654364904460714,
+            34.39411896769046
+          ],
+          [
+            -81.67280214984676,
+            37.65429904977864,
+            34.868553241770854
+          ],
+          [
+            -81.67269736904568,
+            37.654233195096566,
+            35.401940531561976
+          ],
+          [
+            -81.6725925882446,
+            37.654167340414496,
+            35.99428083706382
+          ],
+          [
+            -81.67248780744352,
+            37.65410148573242,
+            36.64557415827638
+          ],
+          [
+            -81.67238302664242,
+            37.65403563105035,
+            37.355820495199666
+          ],
+          [
+            -81.67227824584134,
+            37.65396977636827,
+            38.12501984783367
+          ],
+          [
+            -81.67217346504026,
+            37.6539039216862,
+            38.953172216178395
+          ],
+          [
+            -81.67206868423918,
+            37.65383806700412,
+            39.84027760023384
+          ],
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333-1003-332/phase/1/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "PhaseConductor",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "sag_model": "Parabolic small-sag approximation",
+        "sag_assumption_ft": 24.757171952008502,
+        "connectivity": "Modeled corresponding attachments; not verified utility topology"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67540935390564,
+            37.65578735033225,
+            39.75316299999999
+          ],
+          [
+            -81.67530457310455,
+            37.65572149565018,
+            38.87167791273382
+          ],
+          [
+            -81.67519979230346,
+            37.6556556409681,
+            38.04914584117838
+          ],
+          [
+            -81.67509501150238,
+            37.65558978628603,
+            37.28556678533366
+          ],
+          [
+            -81.6749902307013,
+            37.65552393160395,
+            36.580940745199655
+          ],
+          [
+            -81.67488544990022,
+            37.65545807692188,
+            35.93526772077637
+          ],
+          [
+            -81.67478066909914,
+            37.655392222239804,
+            35.34854771206381
+          ],
+          [
+            -81.67467588829805,
+            37.655326367557734,
+            34.82078071906197
+          ],
+          [
+            -81.67457110749697,
+            37.65526051287566,
+            34.35196674177085
+          ],
+          [
+            -81.67446632669589,
+            37.65519465819359,
+            33.942105780190445
+          ],
+          [
+            -81.6743615458948,
+            37.65512880351151,
+            33.591197834320766
+          ],
+          [
+            -81.67425676509372,
+            37.65506294882944,
+            33.2992429041618
+          ],
+          [
+            -81.67415198429264,
+            37.65499709414736,
+            33.06624098971356
+          ],
+          [
+            -81.67404720349155,
+            37.65493123946529,
+            32.89219209097604
+          ],
+          [
+            -81.67394242269047,
+            37.654865384783214,
+            32.77709620794924
+          ],
+          [
+            -81.67383764188939,
+            37.654799530101144,
+            32.720953340633166
+          ],
+          [
+            -81.67373286108831,
+            37.65473367541907,
+            32.7237634890278
+          ],
+          [
+            -81.67362808028723,
+            37.654667820737,
+            32.78552665313317
+          ],
+          [
+            -81.67352329948613,
+            37.654601966054926,
+            32.906242832949246
+          ],
+          [
+            -81.67341851868505,
+            37.65453611137285,
+            33.08591202847605
+          ],
+          [
+            -81.67331373788397,
+            37.65447025669078,
+            33.32453423971357
+          ],
+          [
+            -81.67320895708289,
+            37.6544044020087,
+            33.62210946666181
+          ],
+          [
+            -81.67310417628181,
+            37.65433854732663,
+            33.97863770932078
+          ],
+          [
+            -81.67299939548073,
+            37.654272692644554,
+            34.39411896769046
+          ],
+          [
+            -81.67289461467965,
+            37.654206837962484,
+            34.868553241770854
+          ],
+          [
+            -81.67278983387857,
+            37.654140983280406,
+            35.401940531561976
+          ],
+          [
+            -81.67268505307747,
+            37.654075128598336,
+            35.99428083706382
+          ],
+          [
+            -81.67258027227639,
+            37.65400927391626,
+            36.64557415827638
+          ],
+          [
+            -81.67247549147531,
+            37.65394341923419,
+            37.355820495199666
+          ],
+          [
+            -81.67237071067423,
+            37.65387756455211,
+            38.12501984783367
+          ],
+          [
+            -81.67226592987315,
+            37.65381170987004,
+            38.953172216178395
+          ],
+          [
+            -81.67216114907207,
+            37.653745855187964,
+            39.84027760023384
+          ],
+          [
+            -81.67205636827099,
+            37.653680000505894,
+            40.786336000000006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333-1003-332/shield/0",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldWire",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "sag_model": "Parabolic small-sag approximation",
+        "sag_assumption_ft": 24.757171952008502,
+        "connectivity": "Modeled corresponding attachments; not verified utility topology"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67524162699947,
+            37.65595461827784,
+            45.84916299999999
+          ],
+          [
+            -81.67513684619838,
+            37.65588876359577,
+            44.967677912733826
+          ],
+          [
+            -81.6750320653973,
+            37.65582290891369,
+            44.14514584117838
+          ],
+          [
+            -81.67492728459622,
+            37.65575705423162,
+            43.38156678533366
+          ],
+          [
+            -81.67482250379514,
+            37.655691199549544,
+            42.67694074519966
+          ],
+          [
+            -81.67471772299406,
+            37.655625344867474,
+            42.03126772077638
+          ],
+          [
+            -81.67461294219297,
+            37.6555594901854,
+            41.44454771206381
+          ],
+          [
+            -81.67450816139188,
+            37.655493635503326,
+            40.91678071906197
+          ],
+          [
+            -81.6744033805908,
+            37.65542778082125,
+            40.44796674177085
+          ],
+          [
+            -81.67429859978972,
+            37.65536192613918,
+            40.03810578019045
+          ],
+          [
+            -81.67419381898864,
+            37.6552960714571,
+            39.68719783432077
+          ],
+          [
+            -81.67408903818756,
+            37.65523021677503,
+            39.395242904161805
+          ],
+          [
+            -81.67398425738648,
+            37.655164362092954,
+            39.16224098971357
+          ],
+          [
+            -81.6738794765854,
+            37.655098507410884,
+            38.98819209097604
+          ],
+          [
+            -81.6737746957843,
+            37.655032652728806,
+            38.873096207949246
+          ],
+          [
+            -81.67366991498322,
+            37.654966798046736,
+            38.81695334063317
+          ],
+          [
+            -81.67356513418214,
+            37.65490094336466,
+            38.8197634890278
+          ],
+          [
+            -81.67346035338106,
+            37.65483508868259,
+            38.881526653133164
+          ],
+          [
+            -81.67335557257998,
+            37.65476923400052,
+            39.00224283294924
+          ],
+          [
+            -81.6732507917789,
+            37.65470337931844,
+            39.18191202847605
+          ],
+          [
+            -81.67314601097782,
+            37.65463752463637,
+            39.42053423971357
+          ],
+          [
+            -81.67304123017674,
+            37.654571669954294,
+            39.71810946666181
+          ],
+          [
+            -81.67293644937564,
+            37.65450581527222,
+            40.07463770932077
+          ],
+          [
+            -81.67283166857456,
+            37.654439960590146,
+            40.49011896769046
+          ],
+          [
+            -81.67272688777348,
+            37.654374105908076,
+            40.96455324177086
+          ],
+          [
+            -81.6726221069724,
+            37.654308251226,
+            41.49794053156198
+          ],
+          [
+            -81.67251732617132,
+            37.65424239654393,
+            42.09028083706382
+          ],
+          [
+            -81.67241254537024,
+            37.65417654186185,
+            42.74157415827638
+          ],
+          [
+            -81.67230776456915,
+            37.65411068717978,
+            43.45182049519966
+          ],
+          [
+            -81.67220298376807,
+            37.6540448324977,
+            44.22101984783367
+          ],
+          [
+            -81.67209820296698,
+            37.65397897781563,
+            45.04917221617839
+          ],
+          [
+            -81.6719934221659,
+            37.653913123133556,
+            45.936277600233836
+          ],
+          [
+            -81.67188864136482,
+            37.653847268451486,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1003-333-1003-332/shield/1",
+      "properties": {
+        "layer": "predicted_network",
+        "assetType": "ShieldWire",
+        "geometry_status": "Predicted from planner dimensions; not surveyed",
+        "height_reference": "WORLD_TAKEOFF; flat base assumed",
+        "schema": "flightline-open-un/1.0",
+        "sag_model": "Parabolic small-sag approximation",
+        "sag_assumption_ft": 24.757171952008502,
+        "connectivity": "Modeled corresponding attachments; not verified utility topology"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67539215114603,
+            37.655804506018974,
+            45.84916299999999
+          ],
+          [
+            -81.67528737034495,
+            37.655738651336904,
+            44.967677912733826
+          ],
+          [
+            -81.67518258954387,
+            37.65567279665483,
+            44.14514584117838
+          ],
+          [
+            -81.67507780874277,
+            37.655606941972756,
+            43.38156678533366
+          ],
+          [
+            -81.67497302794169,
+            37.65554108729068,
+            42.67694074519966
+          ],
+          [
+            -81.67486824714061,
+            37.65547523260861,
+            42.03126772077638
+          ],
+          [
+            -81.67476346633953,
+            37.65540937792653,
+            41.44454771206381
+          ],
+          [
+            -81.67465868553845,
+            37.65534352324446,
+            40.91678071906197
+          ],
+          [
+            -81.67455390473737,
+            37.655277668562384,
+            40.44796674177085
+          ],
+          [
+            -81.67444912393628,
+            37.655211813880314,
+            40.03810578019045
+          ],
+          [
+            -81.6743443431352,
+            37.65514595919824,
+            39.68719783432077
+          ],
+          [
+            -81.67423956233411,
+            37.655080104516166,
+            39.395242904161805
+          ],
+          [
+            -81.67413478153303,
+            37.65501424983409,
+            39.16224098971357
+          ],
+          [
+            -81.67403000073195,
+            37.65494839515202,
+            38.98819209097604
+          ],
+          [
+            -81.67392521993087,
+            37.65488254046994,
+            38.873096207949246
+          ],
+          [
+            -81.67382043912978,
+            37.65481668578787,
+            38.81695334063317
+          ],
+          [
+            -81.6737156583287,
+            37.6547508311058,
+            38.8197634890278
+          ],
+          [
+            -81.67361087752762,
+            37.654684976423724,
+            38.881526653133164
+          ],
+          [
+            -81.67350609672654,
+            37.65461912174165,
+            39.00224283294924
+          ],
+          [
+            -81.67340131592545,
+            37.654553267059576,
+            39.18191202847605
+          ],
+          [
+            -81.67329653512436,
+            37.654487412377506,
+            39.42053423971357
+          ],
+          [
+            -81.67319175432328,
+            37.65442155769543,
+            39.71810946666181
+          ],
+          [
+            -81.6730869735222,
+            37.65435570301336,
+            40.07463770932077
+          ],
+          [
+            -81.67298219272112,
+            37.65428984833128,
+            40.49011896769046
+          ],
+          [
+            -81.67287741192004,
+            37.65422399364921,
+            40.96455324177086
+          ],
+          [
+            -81.67277263111896,
+            37.654158138967134,
+            41.49794053156198
+          ],
+          [
+            -81.67266785031788,
+            37.65409228428506,
+            42.09028083706382
+          ],
+          [
+            -81.67256306951678,
+            37.654026429602986,
+            42.74157415827638
+          ],
+          [
+            -81.6724582887157,
+            37.653960574920916,
+            43.45182049519966
+          ],
+          [
+            -81.67235350791462,
+            37.65389472023884,
+            44.22101984783367
+          ],
+          [
+            -81.67224872711354,
+            37.65382886555677,
+            45.04917221617839
+          ],
+          [
+            -81.67214394631246,
+            37.65376301087469,
+            45.936277600233836
+          ],
+          [
+            -81.67203916551138,
+            37.65369715619262,
+            46.882336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "dock_outbound_cruise",
+        "mission_waypoint": 3,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 40
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67551229835607,
+          37.6557130856383,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "clearance_exit",
+        "mission_waypoint": 8,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67518269233601,
+          37.65599388939029,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "crossing_ascent",
+        "mission_waypoint": 12,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67512147978942,
+          37.656046038658516,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "clearance_entry",
+        "mission_waypoint": 13,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67518115344454,
+          37.65598653206928,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "slow_wire_crossing",
+        "mission_waypoint": 14,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6754177035021,
+          37.65575064427119,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "clearance_exit",
+        "mission_waypoint": 15,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67547678147706,
+          37.6556917316944,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "clearance_exit",
+        "mission_waypoint": 20,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67182960760337,
+          37.65387886470091,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "dock_return_ascent",
+        "mission_waypoint": 22,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 6.999999999999999
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.6717612388148,
+          37.65393316045741,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "transit_waypoint",
+        "kind": "dock_return",
+        "mission_waypoint": 23,
+        "height_above_takeoff_m": 76.2,
+        "speed_fps": 40
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67905449999999,
+          37.658236099999996,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "draft_route",
+        "height_reference": "WORLD_TAKEOFF"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.67905449999999,
+            37.658236099999996,
+            76.2
+          ],
+          [
+            -81.67905449999999,
+            37.658236099999996,
+            76.2
+          ],
+          [
+            -81.67551229835607,
+            37.6557130856383,
+            76.2
+          ],
+          [
+            -81.67551229835607,
+            37.6557130856383,
+            42.801162999999995
+          ],
+          [
+            -81.67539929057776,
+            37.65580936121041,
+            62.484
+          ],
+          [
+            -81.67531688907275,
+            37.65587956214841,
+            62.484
+          ],
+          [
+            -81.67523448756774,
+            37.655949763086404,
+            62.484
+          ],
+          [
+            -81.67518269233601,
+            37.65599388939029,
+            76.2
+          ],
+          [
+            -81.67512147978942,
+            37.656046038658516,
+            42.801162999999995
+          ],
+          [
+            -81.67512147978942,
+            37.656046038658516,
+            42.801162999999995
+          ],
+          [
+            -81.67512147978942,
+            37.656046038658516,
+            42.801162999999995
+          ],
+          [
+            -81.67512147978942,
+            37.656046038658516,
+            76.2
+          ],
+          [
+            -81.67518115344454,
+            37.65598653206928,
+            76.2
+          ],
+          [
+            -81.6754177035021,
+            37.65575064427119,
+            76.2
+          ],
+          [
+            -81.67547678147706,
+            37.6556917316944,
+            76.2
+          ],
+          [
+            -81.6721665680614,
+            37.653611264186694,
+            43.834336
+          ],
+          [
+            -81.67204936442383,
+            37.65370434262642,
+            62.484
+          ],
+          [
+            -81.6719639034381,
+            37.65377221232205,
+            62.484
+          ],
+          [
+            -81.67187844245237,
+            37.65384008201769,
+            62.484
+          ],
+          [
+            -81.67182960760337,
+            37.65387886470091,
+            76.2
+          ],
+          [
+            -81.6717612388148,
+            37.65393316045741,
+            43.834336
+          ],
+          [
+            -81.6717612388148,
+            37.65393316045741,
+            76.2
+          ],
+          [
+            -81.67905449999999,
+            37.658236099999996,
+            76.2
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "dock_waypoint",
+        "phase": "departure",
+        "view": "dock_departure",
+        "mission_waypoint": 1,
+        "heading_radians": 2.243344345020024,
+        "pitch_degrees": -7.117248416123591,
+        "zoom": 1,
+        "height_above_takeoff_m": 76.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67905449999999,
+          37.658236099999996,
+          76.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "dock_waypoint",
+        "phase": "return",
+        "view": "dock_return",
+        "mission_waypoint": 23,
+        "heading_radians": 0,
+        "pitch_degrees": 0,
+        "zoom": 1,
+        "height_above_takeoff_m": 76.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.67905449999999,
+          37.658236099999996,
+          76.2
+        ]
+      }
+    }
+  ]
+}

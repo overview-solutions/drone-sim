@@ -109,6 +109,16 @@
       "targets": 2,
       "targetKind": "corridor_sample",
       "summary": "4 photos \u00b7 2 outbound / 2 return \u00b7 0.43 km \u00b7 \u22650.0 m from inferred spans along preview connections"
+    },
+    {
+      "circuitId": "wyoming-295982-first-two",
+      "dock": "X10Dock-tb2d",
+      "name": "Wyoming 295982 \u00b7 FIRST TWO ONLY",
+      "file": "wyoming-295982-first-two.json",
+      "preview": "wyoming-295982-first-two.geojson",
+      "photos": 14,
+      "targets": 2,
+      "targetKind": "Supplied GIS structures \u00b7 first two only"
     }
   ]
 }

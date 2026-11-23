@@ -1,10 +1,12 @@
 import {GIS_SPEC,localFrame,latitude,mercatorY} from './core.js';
 import {availableTile} from './imagery.js';
+import {dockTerrain} from './dock-terrain.js';
 /** Shared bounded, camera-centred raster pass. Dependency injection keeps one Three.js runtime per app. */
 export function createRasterLayer(THREE,scene,origin,{invalidate=()=>{},anisotropy=1,status=()=>{}}={}){
   const group=new THREE.Group();scene.add(group);
   const frame=localFrame(origin),tiles=new Map();let mode='imagery',signature='',disposed=false;
   function remove(key,tile){tiles.delete(key);group.remove(tile.mesh);tile.mesh.geometry.dispose();tile.mesh.material.map?.dispose();tile.mesh.material.dispose();}
+  const terrain=dockTerrain(()=>{clear();invalidate();});
   function clear(){for(const [key,tile] of tiles)remove(key,tile);signature='';}
   function refresh(tile){
     if(disposed||tiles.get(tile.key)!==tile)return;
@@ -34,8 +36,9 @@ export function createRasterLayer(THREE,scene,origin,{invalidate=()=>{},anisotro
         const west=frame.project([col/n*360-180,latitude(row/n)]),east=frame.project([(col+1)/n*360-180,latitude((row+1)/n)]);
         // Use an unwrapped width so tiles at the dateline cannot span the world.
         const width=360/n*GIS_SPEC.metersPerDegree*cos,height=east[2]-west[2];
-        const geometry=new THREE.PlaneGeometry(width,height);geometry.rotateX(-Math.PI/2);
-        const material=new THREE.MeshBasicMaterial({color:mode==='dark'?0x6e8995:0xffffff,depthTest:false,depthWrite:false});
+        const geometry=new THREE.PlaneGeometry(width,height,terrain.active?64:1,terrain.active?64:1);geometry.rotateX(-Math.PI/2);
+        if(terrain.active){const positions=geometry.attributes.position;for(let i=0;i<positions.count;i++){const [lon,lat]=frame.geographic([positions.getX(i)+west[0]+width/2,0,positions.getZ(i)+(west[2]+east[2])/2]);positions.setY(i,terrain.height(lon,lat));}positions.needsUpdate=true;geometry.computeVertexNormals();}
+        const material=new THREE.MeshBasicMaterial({color:mode==='dark'?0x6e8995:0xffffff,depthTest:terrain.active,depthWrite:terrain.active});
         // Flightline's original post-color-space dark tint, applied only to historical imagery.
         if(mode==='imagery')material.onBeforeCompile=shader=>{
           shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>', '#include <colorspace_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.018,.035,.05),.55);');
@@ -45,6 +48,6 @@ export function createRasterLayer(THREE,scene,origin,{invalidate=()=>{},anisotro
       }
       for(const [key,tile] of tiles)if(!needed.has(key))remove(key,tile);
     },
-    dispose(){disposed=true;clear();scene.remove(group);}
+    dispose(){disposed=true;terrain.dispose();clear();scene.remove(group);}
   };
 }

@@ -101,7 +101,7 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
  }
  for(const s of network.spans){if(line.id===179559746)continue;const geometry=new THREE.BufferGeometry().setFromPoints(s.points.map(p=>new THREE.Vector3(...p)));scene.add(new THREE.Line(geometry,new THREE.LineBasicMaterial({color:s.phase==='A'?0xd4af76:s.phase==='B'?0x8eafb8:0xb1a0c5})));}
  for(const splice of network.splices){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,2,10),steel);mesh.position.set(...splice.position);const a=network.towers[splice.fromTower].attachments[1].position,b=network.towers[splice.toTower].attachments[1].position;mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize());mesh.userData.equipmentTower=splice.fromTower;mesh.userData.equipmentPhase=3;mesh.userData.componentId=splice.id;scene.add(mesh);}
- const bound=new THREE.Box3().setFromPoints(network.locations.map(p=>new THREE.Vector3(...p)));const center=bound.getCenter(new THREE.Vector3());const ground=new THREE.Mesh(new THREE.PlaneGeometry(2000000,2000000),new THREE.MeshStandardMaterial({color:0x213d38,roughness:1}));ground.renderOrder=-20;ground.rotation.x=-Math.PI/2;ground.position.set(center.x,-.2,center.z);scene.add(ground);
+ const bound=new THREE.Box3().setFromPoints(network.locations.map(p=>new THREE.Vector3(...p)));const center=bound.getCenter(new THREE.Vector3());const ground=new THREE.Mesh(new THREE.PlaneGeometry(2000000,2000000),new THREE.MeshStandardMaterial({color:0x213d38,roughness:1,depthTest:false,depthWrite:false}));ground.renderOrder=-20;ground.rotation.x=-Math.PI/2;ground.position.set(center.x,-.2,center.z);scene.add(ground);
  const baseLayer=basemap(scene,canvasHost,network.origin);
  const aepLines=aepNetwork(scene,banner,network.origin);
  const airportsLayer=planningAirports(scene,host,network.origin);
@@ -110,16 +110,16 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
  let workspaceInitialized=false;
  let workspaceFlight:{start:number;from:THREE.Vector3;target:THREE.Vector3;direction:THREE.Vector3;fromDistance:number;distance:number}|undefined;
  controls.addEventListener('start',()=>{workspaceFlight=undefined;controls.enableDamping=true;});
- const workspace=workspaceMap(scene,canvasHost,camera,controls,network.origin,(target,distance)=>{
+ const workspace=workspaceMap(scene,canvasHost,camera,controls,network.origin,(target,distance,terrainView=false)=>{
    stopTracking();review?.hide();transition=undefined;
    controls.maxDistance=Math.max(controls.maxDistance,distance*1.5);
    if(!workspaceInitialized&&window.parent!==window){
      workspaceInitialized=true;workspaceFlight=undefined;controls.enableDamping=false;
-     controls.target.copy(target);camera.position.copy(target).add(new THREE.Vector3(0,distance,distance*.0001));camera.lookAt(target);controls.update();camera.updateMatrixWorld();controls.enableDamping=true;return;
+     controls.target.copy(target);camera.position.copy(target).add((terrainView?new THREE.Vector3(0,1,1):new THREE.Vector3(0,1,.0001)).normalize().multiplyScalar(distance));camera.lookAt(target);controls.update();camera.updateMatrixWorld();controls.enableDamping=true;return;
    }
    workspaceInitialized=true;
    if(camera.position.distanceTo(controls.target)>0&&controls.target.distanceTo(target)<.1&&Math.abs(camera.position.distanceTo(target)-distance)<1)return;
-   const offset=camera.position.clone().sub(controls.target);
+   const offset=terrainView?new THREE.Vector3(0,1,1):camera.position.clone().sub(controls.target);
    // Keep an aerial viewing angle during large geographic flights.
    offset.y=Math.max(Math.abs(offset.y),Math.hypot(offset.x,offset.z)*1.25,1);
    controls.enableDamping=false;
@@ -224,7 +224,7 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
  (host.querySelector('#inspect-reset') as HTMLButtonElement).onclick=()=>{resetRoute();progress=0;elapsed=0;resetCapture();running=true;view('flight');host.querySelector('#inspect-play')!.textContent='Pause mission';};
  if(worldData){
  const play=host.querySelector('#inspect-play') as HTMLButtonElement;play.textContent='Follow aircraft';play.onclick=()=>{const id=worldData.activeVehicle||worldData.fleet?.().find(v=>v.stage==='Inspecting')?.id;if(id){if(id===worldData.activeVehicle){followedVehicle=id;startTracking();}else worldData.selectVehicle?.(id);}};
- if(simulationToolbar){play.classList.remove('primary');play.textContent='◎';play.title='Follow aircraft';play.setAttribute('aria-label','Follow aircraft');simulationToolbar.insertBefore(play,simulationToolbar.querySelector('#mission-overview'));}
+ if(simulationToolbar){play.classList.add('follow-aircraft-action');play.textContent='◎ Follow';play.title='Move the map camera with the selected aircraft, or follow an inspecting aircraft';play.setAttribute('aria-label','Follow aircraft');simulationToolbar.insertBefore(play,simulationToolbar.querySelector('#mission-overview'));const hint=document.createElement('small');hint.className='follow-aircraft-hint';hint.textContent='Select an aircraft on the map, then follow its flight';simulationToolbar.append(hint);}
  (host.querySelector('#demo-return') as HTMLElement).hidden=true;
  (host.querySelector('#world-follow') as HTMLElement).hidden=true;
  (host.querySelector('#inspect-reset') as HTMLButtonElement).textContent='Replay selected from launch';

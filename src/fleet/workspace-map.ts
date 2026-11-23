@@ -1,3 +1,4 @@
+import {dockTiers} from './dock-tiers';
 import {missionAppearance} from '../gis/mission-lifecycle.js';
 import * as THREE from 'three';
 import {GIS_SPEC,localFrame,geodesicCircle,frustumCorners} from '../gis/core.js';
@@ -5,10 +6,11 @@ import type {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 type Dock={id:string;name:string;coordinates:number[];kind:string};
 type State={properties:{name:string};geometry:{type:string;coordinates:any}};
 type Quadrant={properties:Record<string,string>;geometry:State['geometry']};
-export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.PerspectiveCamera,controls:OrbitControls,origin:number[],focus:(target:THREE.Vector3,distance:number)=>void){
+export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.PerspectiveCamera,controls:OrbitControls,origin:number[],focus:(target:THREE.Vector3,distance:number,terrainView?:boolean)=>void){
  const inspectionRoot=host.closest<HTMLElement>('#inspection-host')??host.parentElement;
  const frame=localFrame(origin),group=new THREE.Group();scene.add(group);
  const project=(p:number[],height=0)=>new THREE.Vector3(...frame.project(p,height));
+ const tierNetwork=dockTiers(scene,host,project,camera);
  let dockSignature='',sceneReady=false;
  let focusedDock:Dock|undefined,mode='fleet',stage='operations';
  let routeMission:{start?:string;end?:string;status?:string;result?:string}|undefined;
@@ -36,7 +38,7 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
  }
  let inspectionBounds=new THREE.Box3(),routeBounds=new THREE.Box3(),routeRelative=false,routeOrigin=0;
  const routeMarker=new THREE.Mesh(new THREE.SphereGeometry(3,12,8),new THREE.MeshBasicMaterial({color:0xffd268,depthTest:false}));routeMarker.visible=false;routeMarker.renderOrder=8;recordedLayer.add(routeMarker);
- const clearLayer=(layer:THREE.Group)=>{layer.traverse(o=>{const mesh=o as THREE.Mesh;mesh.geometry?.dispose();if(mesh.material&&!Array.isArray(mesh.material))mesh.material.dispose();});layer.clear();};
+ const clearLayer=(layer:THREE.Group)=>{layer.traverse(o=>{const mesh=o as THREE.Mesh;mesh.geometry?.dispose();if(mesh.material instanceof THREE.SpriteMaterial)mesh.material.map?.dispose();if(mesh.material&&!Array.isArray(mesh.material))mesh.material.dispose();});layer.clear();};
  const frameBounds=(bounds:THREE.Box3)=>{if(!bounds.isEmpty())focus(bounds.getCenter(new THREE.Vector3()),Math.max(180,bounds.getSize(new THREE.Vector3()).length()*1.8));};
  let quadrants:Quadrant[]=[],quadrantError=false;
  const quadrantLabels:THREE.Sprite[]=[];
@@ -106,7 +108,7 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
    const vertical=THREE.MathUtils.degToRad(camera.fov)/2;
    const horizontal=Math.atan(Math.tan(vertical)*camera.aspect);
    const distance=3*1609.344/Math.sin(Math.min(vertical,horizontal))*1.15;
-   focus(project(dock.coordinates,20),distance);
+   focus(project(dock.coordinates,20),distance,['X10Dock-h45k','X10Dock-95t7'].includes(dock.id));
  }
  function openDock(dock:Dock){focusedDock=dock;fitDock(dock);redraw();window.parent.postMessage({type:'flightline:select-dock',id:dock.id},location.origin);}
  function choose(state?:State){
@@ -132,6 +134,8 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
  if(location.pathname.startsWith('/flightline-fixed/'))fetch('/soc-quadrants.geojson').then(response=>{if(!response.ok)throw Error('Quadrants unavailable');return response.json();}).then(data=>{if(disposed)return;quadrants=data.features;redraw();}).catch(()=>{quadrantError=true;if(!disposed)redraw();});
  const receive=(event:MessageEvent)=>{
   if(event.origin!==location.origin||event.source!==window.parent)return;
+  if(event.data?.type==='flightline:stage')tierNetwork.setStage(event.data.stage);
+  if(event.data?.type==='flightline:docks'&&Array.isArray(event.data.assets))tierNetwork.setSites(event.data.assets);
   if(event.data?.type==='flightline:docks'&&Array.isArray(event.data.assets)){
    const signature=JSON.stringify(event.data.assets);if(signature===dockSignature)return;dockSignature=signature;
    docks=event.data.assets.filter((d:Dock)=>d.kind==='dock'&&Array.isArray(d.coordinates)&&d.coordinates.length===2&&d.coordinates.every(Number.isFinite));redraw();
@@ -154,6 +158,13 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
     else{previewDrone.visible=false;animatedFov.visible=false;previewMotion=undefined;previewKey='';}
     const predicted=new Map<string,THREE.Vector3[]>();
     for(const feature of event.data.features){
+      if(feature.properties?.layer==='dock_waypoint'&&feature.properties.phase==='departure'){
+        const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const ctx=canvas.getContext('2d')!;
+        ctx.fillStyle='#102a2bef';ctx.fillRect(0,0,512,64);ctx.fillStyle='#ffcf60';ctx.font='bold 27px system-ui';ctx.textAlign='center';
+        ctx.fillText(`Dock popup / return · ${Math.round(feature.properties.height_above_takeoff_m/.3048)} ft`,256,42);
+        const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,depthWrite:false,transparent:true}));
+        sprite.position.copy(project(feature.geometry.coordinates,feature.properties.height_above_takeoff_m));sprite.userData.dockWaypointLabel=true;sprite.renderOrder=14;inspectionLayer.add(sprite);
+      }
       if(feature.properties?.layer==='predicted_network'&&feature.geometry?.type==='LineString'){const props=feature.properties,key=props.assetType==='PhaseConductor'?'phase-'+String(feature.id).split('/').at(-1):props.assetType;const points=predicted.get(key)??[];for(let i=1;i<feature.geometry.coordinates.length;i++)points.push(project(feature.geometry.coordinates[i-1],feature.geometry.coordinates[i-1][2]),project(feature.geometry.coordinates[i],feature.geometry.coordinates[i][2]));predicted.set(key,points);continue;}
       if(feature.properties?.layer==='fov'&&selectedPhoto)continue;
       if(!feature.geometry||!['Point','LineString'].includes(feature.geometry.type))continue;
@@ -217,6 +228,8 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
  window.parent.postMessage({type:'flightline:map-ready'},location.origin);
  return {update(){
    if(previewMotion){const m=previewMotion,t=Math.min(1,(performance.now()-m.start)/900),ease=t*t*(3-2*t);previewDrone.position.lerpVectors(m.from,m.to,ease);previewDrone.quaternion.slerpQuaternions(m.fromQ,m.toQ,ease);fovPoints=m.toFov.map((p,i)=>m.fromFov[i].clone().lerp(p,ease));animatedFov.geometry.dispose();animatedFov.geometry=new THREE.BufferGeometry().setFromPoints(fovPoints);if(t===1)previewMotion=undefined;}
+   tierNetwork.update();
+   for(const o of inspectionLayer.children)if(o instanceof THREE.Sprite&&o.userData.dockWaypointLabel){const size=camera.position.distanceTo(o.position)*.026;o.scale.set(size*8,size,1);}
    const showPreview=mode==='dock'&&stage==='planning';previewDrone.visible=showPreview&&!!previewKey;animatedFov.visible=previewDrone.visible&&fovPoints.length>0;
    const width=host.clientWidth,height=host.clientHeight;host.dataset.workspaceDetail=String(camera.position.distanceTo(controls.target)<1200000);
    for(const object of group.children){if(!object.userData.dock)continue;const dock=object.userData.dock as Dock,button=markerButtons.get(dock.id);if(!button)continue;
@@ -224,5 +237,5 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
      button.hidden=!active||!detail||point.z< -1||point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1;
      button.style.left=(point.x+1)*width/2+'px';button.style.top=(1-point.y)*height/2+'px';
    }
-   for(const object of group.children)if(object instanceof THREE.Sprite){const size=camera.position.distanceTo(object.position)*(object.userData.quadrantLabel?.035:.012);object.scale.set(size*(object.userData.quadrantLabel?4:1),size,1);}},dispose(){clearLayer(previewDrone);animatedFov.geometry.dispose();(animatedFov.material as THREE.Material).dispose();scene.remove(previewDrone,animatedFov);clearHover();scene.remove(hoverLayer);host.removeEventListener('pointermove',hover);host.removeEventListener('pointerleave',clearHover);disposed=true;window.removeEventListener('message',receive);host.removeEventListener('pointerdown',pointerdown,true);host.removeEventListener('click',click,true);panel.remove();clearLayer(inspectionLayer);clearLayer(recordedLayer);scene.remove(inspectionLayer,recordedLayer);host.classList.remove('workspace-national');group.traverse(o=>{const sprite=o as THREE.Sprite;if(sprite.material instanceof THREE.SpriteMaterial)sprite.material.map?.dispose();const m=o as THREE.Mesh;m.geometry?.dispose();if(m.material&&!Array.isArray(m.material))m.material.dispose();});scene.remove(group);}};
+   for(const object of group.children)if(object instanceof THREE.Sprite){const size=camera.position.distanceTo(object.position)*(object.userData.quadrantLabel?.035:.012);object.scale.set(size*(object.userData.quadrantLabel?4:1),size,1);}},dispose(){tierNetwork.dispose();clearLayer(previewDrone);animatedFov.geometry.dispose();(animatedFov.material as THREE.Material).dispose();scene.remove(previewDrone,animatedFov);clearHover();scene.remove(hoverLayer);host.removeEventListener('pointermove',hover);host.removeEventListener('pointerleave',clearHover);disposed=true;window.removeEventListener('message',receive);host.removeEventListener('pointerdown',pointerdown,true);host.removeEventListener('click',click,true);panel.remove();clearLayer(inspectionLayer);clearLayer(recordedLayer);scene.remove(inspectionLayer,recordedLayer);host.classList.remove('workspace-national');group.traverse(o=>{const sprite=o as THREE.Sprite;if(sprite.material instanceof THREE.SpriteMaterial)sprite.material.map?.dispose();const m=o as THREE.Mesh;m.geometry?.dispose();if(m.material&&!Array.isArray(m.material))m.material.dispose();});scene.remove(group);}};
 }
