@@ -1,3 +1,4 @@
+import {hurricaneScenario} from './hurricane';
 import {stormImpact,impactedSegments} from './storm-impact';
 import type {PowerLine} from './model';
 import tornadoTrack from './indian-lake-track.json';
@@ -20,6 +21,7 @@ const demo = (id: string, title: string, lon: number, lat: number): Hazard => ({
 });
 const reportMarks = (points: number[][]) => points.map(([x,y])=>[[x-.003,y],[x+.003,y],[x,y],[x,y-.003],[x,y+.003]]);
 const history: Hazard[] = [
+ {id:'demo-texas-hurricane',title:'Gulf → Texas hurricane exercise',source:'HYPOTHETICAL',issued:'Exercise T+0 to T+96 hours',expires:Infinity,rings:[],detail:'Entirely fictional Gulf-to-Texas hurricane. Recorded means simulated exercise history, not measured observations. Forecast positions, corridor and wind values are scenario assumptions; not meteorological guidance.'},
  {id:'history-shawnee-fire',title:'2009 Shawnee Complex wildfire',source:'HISTORY',issued:'2009-04-30 report',expires:Infinity,historical:true,
  rings:reportMarks([[-83.122,38.758]]),
  detail:'NICC report dated April 30, 2009, 0800 MDT. Approximate locator derived from the report’s description of five miles west of West Portsmouth. Burn perimeter and incident weather measurements are unavailable in this example.',
@@ -50,27 +52,25 @@ export function disasters(scene: THREE.Scene, host: HTMLElement, origin: number[
  strip.setAttribute('aria-label','Natural hazard notifications');
  const status = document.createElement('small');
  status.setAttribute('role','status');
- const list = document.createElement('div');
- list.className = 'disaster-events';
- const demos = document.createElement('button');
- demos.textContent = 'Demo incidents on';
  const historySelect=document.createElement('select');
- historySelect.setAttribute('aria-label','Historical Ohio disasters');
- historySelect.innerHTML='<option value="">Ohio disaster history…</option>';
- for(const event of history){const option=document.createElement('option');option.value=event.id;option.textContent=event.title;historySelect.append(option);}
- strip.append(status,list,historySelect,demos);
+ historySelect.setAttribute('aria-label','Disaster scenarios and history');
+ historySelect.innerHTML='<option value="">Disaster scenarios…</option>';
+ for(const event of [...examples,...history]){const option=document.createElement('option');option.value=event.id;option.textContent=event.title;historySelect.append(option);}
+ strip.append(historySelect);
  const overlay=document.createElement('div');overlay.className='disaster-overlay';overlay.append(strip);host.append(overlay);
  const group = new THREE.Group();
  scene.add(group);
- let live: Hazard[] = [], disposed = false, showDemo = true, checked = 0, failure = false;
+ let live: Hazard[] = [], disposed = false, checked = 0, failure = false;
  const controller = new AbortController();
  const project = (p: number[]) => new THREE.Vector3((p[0]-origin[0])*111320*Math.cos(origin[1]*Math.PI/180),1,-(p[1]-origin[1])*111320);
+ const hurricane=hurricaneScenario(scene,project,focus);
  const flood=floodScenario(scene,strip,project,focus);
  const response=responseAirspace(scene,strip,focus);
  const weatherPanel=document.createElement('section');
  weatherPanel.className='storm-weather';weatherPanel.hidden=true;strip.after(weatherPanel);
  let selectedHistory:Hazard|undefined;
  function selectHazard(hazard:Hazard) {
+  hurricane.close();
   const points=hazard.rings.flat().map(project);
   if(points.length){
    if(hazard.id==='history-shawnee-fire'||hazard.id==='history-xenia'){
@@ -84,6 +84,7 @@ export function disasters(scene: THREE.Scene, host: HTMLElement, origin: number[
   const title=document.createElement('strong');
   title.textContent=hazard.source+' · '+hazard.title+' · '+hazard.issued;
   weatherPanel.append(title);
+  if(hazard.id==='demo-texas-hurricane')hurricane.open(weatherPanel);
   if(hazard.id==='history-derecho'){
    const reports=document.createElement('select');
    reports.setAttribute('aria-label','Derecho storm report');
@@ -123,12 +124,12 @@ export function disasters(scene: THREE.Scene, host: HTMLElement, origin: number[
   summary.textContent='Event details';body.textContent=hazard.detail;details.append(summary,body);weatherPanel.append(details);
   if(hazard.url){const link=document.createElement('a');link.href=hazard.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Official source';weatherPanel.append(link);}
   const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close weather details');
-  close.onclick=()=>{response.close();flood.close();weatherPanel.hidden=true;selectedHistory=undefined;historySelect.value='';host.dispatchEvent(new CustomEvent('flightline:disaster-details',{detail:null}));render();};weatherPanel.append(close);
+  close.onclick=()=>{hurricane.close();response.close();flood.close();weatherPanel.hidden=true;selectedHistory=undefined;historySelect.value='';host.dispatchEvent(new CustomEvent('flightline:disaster-details',{detail:null}));render();};weatherPanel.append(close);
   if(/flood/i.test(hazard.title))void flood.open(hazard.rings);else flood.close();
   host.dispatchEvent(new CustomEvent('flightline:disaster-details',{detail:{panels:[...new Set([...Array.from(overlay.querySelectorAll<HTMLElement>('.storm-weather,.flood-scenario')),...Array.from(host.parentElement!.querySelectorAll<HTMLElement>('.disaster-details>.storm-weather,.disaster-details>.flood-scenario'))])]}}));
  }
  historySelect.onchange=()=>{
-  selectedHistory=history.find(h=>h.id===historySelect.value);
+  hurricane.close();selectedHistory=[...examples,...history,...live].find(h=>h.id===historySelect.value);
   render();
   if(selectedHistory)selectHazard(selectedHistory);else weatherPanel.hidden=true;
  };
@@ -143,20 +144,15 @@ export function disasters(scene: THREE.Scene, host: HTMLElement, origin: number[
  function render() {
   if (disposed) return;
   clearGeometry();
-  list.replaceChildren();
   const active = live.filter(h => h.expires > Date.now());
   status.textContent = failure ? 'NWS unavailable · previous alerts may be stale' : checked ? 'NWS Ohio · checked '+new Date(checked).toLocaleTimeString() : 'NWS Ohio · connecting…';
-  const visible = [...active,...(selectedHistory?[selectedHistory]:[]),...(showDemo ? examples.slice(0,Date.now()-openedAt>=60000?2:1) : [])];
-  if (!visible.length) list.textContent = checked && !failure ? 'No active alerts' : 'No alerts loaded';
+  for(const option of Array.from(historySelect.querySelectorAll('option[data-live]')))option.remove();
+  for(const event of active){const option=document.createElement('option');option.dataset.live='true';option.value=event.id;option.textContent='NWS · '+event.title;historySelect.append(option);}
+  historySelect.value=selectedHistory?.id??'';
+  historySelect.title=status.textContent??'Disaster scenarios';
+  const visible = [...(selectedHistory?[selectedHistory]:[])];
   for (const hazard of visible) {
    const points = hazard.rings.flat().map(project);
-   const button = document.createElement('button');
-   button.textContent = hazard.source+' · '+hazard.title;
-   button.title = hazard.detail+'\nIssued '+hazard.issued+(points.length?'\nClick to focus affected area':'\nGeographic boundary unavailable');
-   button.disabled = false;
-   button.onclick = () => selectHazard(hazard);
-   button.className = hazard.source==='DEMO'?'hazard-demo':'hazard-live';
-   list.append(button);
    if(hazard.id==='history-tornado')stormImpact(group,hazard.rings,powerLines,project);
    for (const ring of hazard.rings) {
     const material = new THREE.LineDashedMaterial({color:hazard.source==='DEMO'?0xe8b45b:0xff6977,dashSize:250,gapSize:150,depthTest:false,transparent:true,opacity:.85});
@@ -207,14 +203,12 @@ export function disasters(scene: THREE.Scene, host: HTMLElement, origin: number[
   } catch { failure = true; }
   render();
  }
- demos.onclick = () => {showDemo=!showDemo;demos.textContent='Demo incidents '+(showDemo?'on':'off');render();};
- const closeEvent=()=>{response.close();flood.close();weatherPanel.hidden=true;};host.addEventListener('flightline:close-disaster',closeEvent);
- const stageChange=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='flightline:stage')return;const review=event.data.stage==='review';group.visible=review;if(!review){response.close();flood.close();weatherPanel.hidden=true;}};
+ const closeEvent=()=>{hurricane.close();response.close();flood.close();weatherPanel.hidden=true;};host.addEventListener('flightline:close-disaster',closeEvent);
+ const stageChange=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='flightline:stage')return;const review=event.data.stage==='review';hurricane.setReview(review);group.visible=review;if(!review){response.close();flood.close();weatherPanel.hidden=true;}};
  window.addEventListener('message',stageChange);if(window.parent!==window)group.visible=false;
  render();
  void refresh();
- const reveal = window.setTimeout(render,Math.max(0,60000-(Date.now()-openedAt)));
  const poll = window.setInterval(()=>void refresh(),120000);
  const expiry = window.setInterval(render,60000);
- return {dispose() {host.removeEventListener('flightline:close-disaster',closeEvent);window.removeEventListener('message',stageChange);disposed=true;response.dispose();flood.dispose();weatherPanel.remove();controller.abort();clearTimeout(reveal);clearInterval(poll);clearInterval(expiry);clearGeometry();group.removeFromParent();overlay.remove();}};
+ return {dispose() {host.removeEventListener('flightline:close-disaster',closeEvent);window.removeEventListener('message',stageChange);disposed=true;hurricane.dispose();response.dispose();flood.dispose();weatherPanel.remove();controller.abort();clearInterval(poll);clearInterval(expiry);clearGeometry();group.removeFromParent();overlay.remove();}};
 }

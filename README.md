@@ -1,12 +1,46 @@
-# drone-sim — Flightline fixed-wing mission sandbox
+# Flightline — shared fleet and mission workspace
 
 **Proprietary — all rights reserved.** Original project software and documentation are not offered under an open-source license. Use requires authorization from the applicable rights holder; see [LICENSE](LICENSE). Third-party software and data retain their own licenses, including ODbL for OSM-derived data. This change does not revoke previously granted GPL rights or establish ownership.
 
 **Simulation only. Not flight-ready, not a safety system, and not an aircraft controller.** A route marked “Geometry checks passed” passed only the planar checks described below.
 
+## Current local workspace
+
+Flightline combines a Three.js fleet scene with Skydio dock planning, operations and review. The shared shell and API server live in the sibling `../Workbench/projects/skydio-dark` checkout; this repository owns the map renderer, fixed-wing simulation, dock scene and shared Profile views. The standalone Austin sandbox described later remains a separate entry point.
+
+```sh
+npm ci
+npm run build:fleet
+cd ../Workbench/projects/skydio-dark
+npm ci
+npm start
+```
+
+Open http://127.0.0.1:8765/flightline. The server listens on loopback only. Local development sign-in is clearly marked and does not verify identity. See the server README for OpenID Connect configuration. Do not publish the server or fleet data without explicit authorization.
+
+- **Planning:** select a state and dock, choose circuits, configure a mission and inspect the shared Profile. Deconflict is an optional Planning menu available without a saved mission; it does not open automatically on save.
+- **Simulations:** synthetic aircraft, hypothetical dock tiers, and a compact map toolbar with Follow, pause, rate and mission outline. Simulation is distinct from recorded flights.
+- **Operations:** dock/fleet context and optional returned NOTAM geometry.
+- **Review:** selected-dock flight history and historical disaster scenarios. Missing telemetry remains missing; a listed flight is not proof that its 3D route is available.
+
+States are selected directly on the map. Layers is the upper-left map icon. Profile expands from the bottom; dock and fixed-wing contexts share Mission, SOCC, Span and Asset levels.
+
+### Amos and Jacksons Ferry terrain
+
+The dock views use local USGS 1/3-arc-second DEM clips, masked to a **3 statute mile (4,828.032 m)** radius. Source clips and metadata are outside this repository at `../Data/elevation/amos/` and `../Data/elevation/jacksons-ferry/`. Compact 256 × 256 display grids are bundled in `public/gis/terrain/`; these are downsampled display derivatives, not the original GeoTIFF resolution.
+
+- Amos: http://127.0.0.1:8765/flightline?dock=X10Dock-h45k
+- Jacksons Ferry: http://127.0.0.1:8765/flightline?dock=X10Dock-95t7
+
+Satellite/aerial imagery from the existing USGS service is draped on subdivided tile meshes. Elevations are shown at true vertical scale, relative to the sampled dock ground elevation. Other dock views retain the existing flat surface. The terrain status indicates whether the DEM loaded; a failed load is explicitly labeled flat. Imagery requires network access; the DEM grids are local. Switching satellite off currently hides the raster surface, including this terrain rendering.
+
+The supplied elevation units are treated as meters; embedded metadata did not establish the vertical datum. Confirm the source metadata and takeoff reference before using these values for flight planning. Displaying terrain **does not change mission altitudes, validate clearances, or locate wires**. NoData outside the clips falls back to the surrounding flat map; the boundary is not modeled terrain.
+
+See [CHANGELOG.md](CHANGELOG.md), [AGENTS.md](AGENTS.md), and [GIS specification](docs/GIS_SPEC.md).
+
 ## Where the displayed data comes from
 
-**The supplied Ohio and Austin demos combine public maps with simulated operations. They include no internal AEP GIS export, inspection imagery, LiDAR survey, maintenance history, work orders, or live fleet telemetry.** On the Ohio map, an “AEP” label comes from a contributor-entered operator tag in OpenStreetMap. Selecting that line opens a simulated inspection. A red insulator, for example, is a generated finding at a modeled component, not a reported defect on that circuit.
+**The standalone Ohio and Austin demos combine public maps with simulated operations. They include no internal AEP GIS export, inspection imagery, LiDAR survey, maintenance history, work orders, or live fleet telemetry.** On the Ohio map, an “AEP” label comes from a contributor-entered operator tag in OpenStreetMap. Selecting that line opens a simulated inspection. A red insulator, for example, is a generated finding at a modeled component, not a reported defect on that circuit.
 
 | Displayed layer | Source and interpretation |
 | --- | --- |
@@ -252,3 +286,11 @@ The local [Flightline workspace](http://127.0.0.1:8765/flightline) combines this
 ## Shared GIS foundation
 
 The fixed-wing and Skydio Dock operating modes share the [Flightline GIS v1 specification](docs/GIS_SPEC.md), coordinate/optics helpers, and raster renderer in `src/gis/`. The shared fleet now uses the Flightline scene: National → State → Dock or Aircraft. Teal marks configured Skydio docks; orange marks simulated fixed-wings. State boundaries remain available offline.
+
+### Hypothetical dock siting
+
+The Simulations network places new centers on an approximately 20-mile candidate grid within AEP states near the existing fleet. It greedily covers uncovered candidate points, beginning with existing 3-mile dock coverage and progressing through enabled tiers from short to long range. Centers lie outside coverage already placed; coverage-circle edges can overlap. Radius edits and tier toggles recompute the scenario. Locations are geographic suggestions, not verified stations, available property or flight-ready deployment sites. Vendor radii remain editable hypothetical assumptions.
+
+### Fictional Gulf-to-Texas hurricane
+
+In Review, select **Gulf → Texas hurricane exercise** under Disaster scenarios. The event panel replaces task details and provides Forecast + recorded, Forecast advisory, and Recorded replay views. A six-hour slider/previous-next controls step through 17 exercise advisories over 96 hours. Teal solid is simulated recorded history only through the selected time; gold dashed is an illustrative forecast from that time. The widening outline is an assumed corridor, not an NHC probability cone or a wind/damage footprint. No actual hurricane, observations or meteorological predictions are represented.

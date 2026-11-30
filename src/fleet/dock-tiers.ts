@@ -1,8 +1,9 @@
+import {siteCoverageGaps,distanceMeters} from './dock-siting';
 import * as THREE from 'three';
 import {geodesicCircle} from '../gis/core.js';
 type Site={id:string;name:string;coordinates:number[]};
 type Tier={id:string;name:string;color:string;radius:number;enabled:boolean;spacing:number;note:string};
-/** Hypothetical colocated network alternatives, not vendor performance specifications. */
+/** Hypothetical gap-filling network alternatives, not vendor performance specifications. */
 export function dockTiers(scene:THREE.Scene,host:HTMLElement,project:(p:number[],height?:number)=>THREE.Vector3,camera:THREE.PerspectiveCamera){
  const defaults:Tier[]=[
   {id:'spanrunner',name:'SpanRunner mobile microdock',color:'#e9a6ce',radius:12,enabled:true,spacing:1,note:'Created concept: portable dock for targeted follow-up; 12 mi assumed radius.'},
@@ -10,13 +11,14 @@ export function dockTiers(scene:THREE.Scene,host:HTMLElement,project:(p:number[]
   {id:'censys',name:'CensysTech dock',color:'#ffc477',radius:100,enabled:true,spacing:1.5,note:'Hypothetical regional dock; 100 mi scenario assumption, not a vendor specification.'},
   {id:'voltair',name:'Voltair dock',color:'#b7a2ff',radius:150,enabled:true,spacing:1.7,note:'Hypothetical backbone hub; 150 mi scenario assumption, not a vendor specification.'},
  ];
+ let area:((p:number[])=>boolean)|undefined;
  let tiers=defaults.map(t=>({...t})),sites:Site[]=[],stage='operations',features:any[]=[];
  try{const saved=JSON.parse(localStorage.getItem('flightline.dock-tier-scenario')??'[]');for(const t of tiers){const s=saved.find((v:any)=>v.id===t.id);if(s&&Number.isFinite(s.radius)&&s.radius>=1&&s.radius<=300){t.radius=s.radius;t.enabled=!!s.enabled;}}}catch{}
  const group=new THREE.Group();scene.add(group);group.visible=false;
  const panel=document.createElement('details');panel.className='dock-tier-panel';panel.hidden=true;
  const summary=document.createElement('summary');summary.textContent='Hypothetical dock network';panel.append(summary);
  const body=document.createElement('div');body.className='dock-tier-body';panel.append(body);
- const intro=document.createElement('p');intro.textContent='Four planning tiers · proposed co-location at existing dock sites. Circles show nominal one-way radius, not battery, weather, terrain or regulatory feasibility.';body.append(intro);
+ const intro=document.createElement('p');intro.textContent='Four planning tiers · new centers fill gaps outside existing 3-mile dock ranges and previously placed enabled tiers. Circles show nominal one-way radius, not battery, weather, terrain or regulatory feasibility.';body.append(intro);
  const rows=new Map<string,HTMLElement>();
  for(const [i,t]of tiers.entries()){
   const row=document.createElement('div');row.className='dock-tier-row';row.style.setProperty('--tier-color',t.color);
@@ -29,18 +31,24 @@ export function dockTiers(scene:THREE.Scene,host:HTMLElement,project:(p:number[]
  const exportButton=document.createElement('button');exportButton.textContent='Export scenario GeoJSON';exportButton.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',name:'Hypothetical tiered dock network',features},null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='flightline-hypothetical-dock-network.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};body.append(exportButton,footer);
  links.onchange=redraw;host.append(panel);
  const markers:THREE.Mesh[]=[];
- function distance(a:number[],b:number[]){const r=Math.PI/180,dlat=(b[1]-a[1])*r,dlon=(b[0]-a[0])*r,h=Math.sin(dlat/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dlon/2)**2;return 6371008.8*2*Math.asin(Math.min(1,Math.sqrt(h)));}
+ const distance=distanceMeters;
  function clear(){group.traverse(o=>{const m=o as THREE.Mesh;m.geometry?.dispose();if(m.material&&!Array.isArray(m.material))m.material.dispose();});group.clear();markers.length=0;}
  function redraw(){
   clear();features=[];const chosen=new Map<string,Site[]>();let total=0;
+  const covered=sites.map(s=>({coordinates:s.coordinates,radius:3}));
+  const grid:number[][]=[];
+  if(sites.length&&area){const xs=sites.map(s=>s.coordinates[0]),ys=sites.map(s=>s.coordinates[1]);
+   for(let lat=Math.floor(Math.min(...ys)-1);lat<=Math.max(...ys)+1;lat+=.3)for(let lon=Math.floor(Math.min(...xs)-1);lon<=Math.max(...xs)+1;lon+=.4){const p=[lon,lat];if(area(p)&&sites.some(s=>distance(p,s.coordinates)<250*1609.344))grid.push(p);}}
+
   for(const t of tiers){
-   const candidates:Site[]=[];
-   for(const site of sites){if(candidates.every(s=>distance(site.coordinates,s.coordinates)>t.radius*1609.344*t.spacing))candidates.push(site);}
+   const anchors:Site[]=[];for(const site of sites)if(anchors.every(s=>distance(site.coordinates,s.coordinates)>t.radius*1609.344*t.spacing))anchors.push(site);
+   const candidates:Site[]=t.enabled?siteCoverageGaps(grid,covered,t.radius,anchors.length).map((coordinates,i)=>({id:t.id+'-gap-'+(i+1),name:t.name+' proposed '+(i+1),coordinates})):[];
+   for(const s of candidates)covered.push({coordinates:s.coordinates,radius:t.radius});
    chosen.set(t.id,candidates);rows.get(t.id)!.querySelector('small')!.textContent=t.note+` ${candidates.length} proposed sites.`;
    if(!t.enabled)continue;
    total+=candidates.length;
    for(const s of candidates){
-    const props={tier:t.id,tier_name:t.name,scenario:'hypothetical',radius_miles:t.radius,anchor_dock:s.id,anchor_name:s.name,siting:'Greedy spacing of existing dock coordinates; no actual vendor installations implied',range_basis:t.id==='sofly'?'User-requested scenario radius':'Editable scenario assumption; not vendor specification',clearance_validated:false};
+    const props={tier:t.id,tier_name:t.name,scenario:'hypothetical',radius_miles:t.radius,proposed_site:s.id,site_name:s.name,siting:'Greedy uncovered-area grid within AEP states near current fleet; new centers outside existing coverage. Not surveyed or approved sites',range_basis:t.id==='sofly'?'User-requested scenario radius':'Editable scenario assumption; not vendor specification',clearance_validated:false};
     const ring=geodesicCircle(s.coordinates,t.radius*1609.344);
     features.push({type:'Feature',id:t.id+':'+s.id,properties:{...props,assetType:'ProposedDock'},geometry:{type:'Point',coordinates:s.coordinates.slice(0,2)}},{type:'Feature',properties:{...props,assetType:'NominalCoverage'},geometry:{type:'Polygon',coordinates:[ring]}});
     const points=ring.map(p=>project(p,12));const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:t.color,transparent:true,opacity:.45,depthTest:false,depthWrite:false}));outline.renderOrder=2;group.add(outline);
@@ -58,5 +66,5 @@ export function dockTiers(scene:THREE.Scene,host:HTMLElement,project:(p:number[]
   footer.textContent=`${total} proposed sites · SIMULATION ONLY`;exportButton.disabled=!features.length;
   try{localStorage.setItem('flightline.dock-tier-scenario',JSON.stringify(tiers.map(({id,radius,enabled})=>({id,radius,enabled}))));}catch{}
  }
- return {setSites(value:Site[]){const next=value.filter(s=>s.coordinates?.length>=2&&s.coordinates.slice(0,2).every(Number.isFinite));if(JSON.stringify(next)===JSON.stringify(sites))return;sites=next;redraw();},setStage(value:string){stage=value;group.visible=stage==='simulations';panel.hidden=stage!=='simulations';},update(){if(group.visible)for(const m of markers)m.scale.setScalar(Math.max(30,camera.position.distanceTo(m.position)*.0035));},dispose(){clear();scene.remove(group);panel.remove();}};
+ return {setArea(value:(p:number[])=>boolean){area=value;redraw();},setSites(value:Site[]){const next=value.filter(s=>(s as Site&{kind?:string}).kind==='dock'&&s.coordinates?.length>=2&&s.coordinates.slice(0,2).every(Number.isFinite));if(JSON.stringify(next)===JSON.stringify(sites))return;sites=next;redraw();},setStage(value:string){stage=value;group.visible=stage==='simulations';panel.hidden=stage!=='simulations';},update(){if(group.visible)for(const m of markers)m.scale.setScalar(Math.max(30,camera.position.distanceTo(m.position)*.0035));},dispose(){clear();scene.remove(group);panel.remove();}};
 }

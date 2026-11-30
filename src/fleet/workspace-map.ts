@@ -129,7 +129,7 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
   focus(box.getCenter(new THREE.Vector3()),Math.max(100000,box.getSize(new THREE.Vector3()).length()*1.5));
  }
  fetch(location.pathname.startsWith('/flightline-fixed/')?'/states.geojson':'/gis/states.geojson').then(r=>{if(!r.ok)throw Error('State boundaries unavailable');return r.json();}).then(data=>{
-  if(disposed)return;states=data.features;redraw();
+  if(disposed)return;states=data.features;tierNetwork.setArea(p=>states.some(s=>['Texas','Louisiana','Arkansas','Oklahoma','Ohio','Michigan','Indiana','Virginia','West Virginia','Kentucky','Tennessee'].includes(s.properties.name)&&contains(s,p)));redraw();
  }).catch(()=>label.textContent='State boundaries unavailable · reload the local preview');
  if(location.pathname.startsWith('/flightline-fixed/'))fetch('/soc-quadrants.geojson').then(response=>{if(!response.ok)throw Error('Quadrants unavailable');return response.json();}).then(data=>{if(disposed)return;quadrants=data.features;redraw();}).catch(()=>{quadrantError=true;if(!disposed)redraw();});
  const receive=(event:MessageEvent)=>{

@@ -328,3 +328,21 @@ label>input[type="checkbox"],label>input[type="radio"]{width:15px!important;heig
 .simulation-playback button.follow-aircraft-action{width:auto;min-width:100px;padding:0 12px;font-size:14px;font-weight:600;background:#9ae6d4;color:#102c29;border:1px solid #b7f5e6;border-radius:6px}
 .simulation-playback button.follow-aircraft-action:hover{background:#b7f5e6}
 .simulation-playback .follow-aircraft-hint{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:6px;background:#102c29ed;color:#d4eee7;font-size:12px;white-space:normal;text-align:center;width:280px;pointer-events:none}
+.hurricane-controls{display:flex;flex-direction:column;gap:10px}.hurricane-controls label{display:flex;flex-direction:column;gap:6px}.hurricane-controls input[type=range]{width:100%;margin:8px 0}.hurricane-controls>div{display:flex;flex-wrap:wrap;gap:6px}.hurricane-controls p{margin:0;font-size:12px}
+/* Storm selection shares the map with Layers and Tasks without overlapping them. */
+.disaster-overlay{right:100px;overflow:visible}
+.disaster-overlay .disaster-strip{width:100%;min-width:0;gap:8px}
+.disaster-overlay .disaster-strip>select{order:0;flex:1 1 230px;min-width:0;max-width:100%;width:auto;margin:0}
+.disaster-overlay .disaster-strip>button{order:1;flex:0 1 auto;max-width:100%;white-space:normal}
+.disaster-overlay .disaster-strip>small{order:2;flex:1 1 100%;max-width:none}
+.disaster-overlay .disaster-events{order:3;flex:1 1 100%;flex-wrap:wrap;overflow:auto;max-height:90px;min-width:0}
+.disaster-overlay .disaster-events button{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left}
+body.flightline-embedded .inspection-workspace:has(>.review-dock:not([hidden])) .disaster-overlay{right:12px}
+@media(max-width:600px){.disaster-overlay{top:64px;left:12px;right:12px}.disaster-overlay .disaster-strip>select{flex-basis:100%}}
+
+/* One compact scenario selector; all demos live inside its dropdown. */
+.disaster-overlay{width:320px;max-width:calc(100% - 164px);right:auto}
+.disaster-overlay .disaster-strip{padding:4px;gap:0;min-height:0;width:100%}
+.disaster-overlay .disaster-strip>select{flex:1 1 auto;width:100%;padding:7px 9px;font-size:12px}
+body.flightline-embedded .inspection-workspace:has(>.review-dock:not([hidden])) .disaster-overlay{right:auto;max-width:calc(100% - 76px)}
+@media(max-width:600px){.disaster-overlay{width:280px;max-width:calc(100% - 24px)}}
