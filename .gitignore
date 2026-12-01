@@ -12,3 +12,16 @@ dist-fleet/
 ingestion/target/
 
 .cache/osm/
+
+# AEP internal TGIS exports and mission/scene derivatives (keep in AEP/Data/confidential/)
+/data/
+/confidential/
+/public/gis/confidential/
+/public/gis/docks/
+/public/gis/aep_*
+/public/gis/ohio-missions/aep_*
+/public/gis/ohio-missions/circuit_265454.*
+/public/gis/ohio-missions/wyoming-295982-first-two.*
+/public/gis/ohio-missions/all-mission-previews.geojson
+/public/gis/ohio-dock-mission-drafts.zip
+/public/gis/dock-assets.json

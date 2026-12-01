@@ -192,6 +192,7 @@ export function workspaceMap(scene:THREE.Scene,host:HTMLElement,camera:THREE.Per
   if(event.data?.type==='flightline:workspace-mode'){
     document.body.classList.add('flightline-embedded');const oldMode=mode;mode=event.data.mode;
     active=true;host.dataset.workspaceMode=mode;inspectionRoot?.classList.toggle('workspace-dock',mode==='dock');
+    if(oldMode==='dock'&&mode!=='dock'){clearLayer(inspectionLayer);for(const child of [...recordedLayer.children])if(child!==routeMarker){recordedLayer.remove(child);const line=child as THREE.Line;line.geometry?.dispose();(line.material as THREE.Material)?.dispose();}previewDrone.visible=false;animatedFov.visible=false;previewMotion=undefined;previewKey='';routeMarker.visible=false;}
     panel.hidden=!active;group.visible=active;inspectionLayer.visible=mode==='dock'&&stage!=='review';recordedLayer.visible=mode==='dock'&&missionAppearance(routeMission,stage).visible;
     if(mode==='fleet'&&oldMode!==mode){focusedDock=undefined;redraw();choose(selected);}
     else if(mode==='fleet'&&oldMode===mode&&!focusedDock)choose(selected);

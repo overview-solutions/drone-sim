@@ -77,20 +77,22 @@ export function dockProfile(panel:HTMLElement){
  body.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach(b=>b.onclick=()=>{axis=b.dataset.axis!;render();});
  function choose(i:number){if(!points.length)return;index=Math.max(0,Math.min(points.length-1,i));render(true);}
  slider.oninput=()=>choose(Number(slider.value));body.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b=>b.onclick=()=>choose(index+Number(b.dataset.step)));
+ let profileSelected=false;
  const receive=(event:MessageEvent)=>{
   if(event.origin!==location.origin||event.source!==window.parent)return;
-  if(event.data?.type==='flightline:workspace-mode'){mode=event.data.mode;context();}
+  if(event.data?.type==='flightline:workspace-mode'){if(mode!==event.data.mode){profileSelected=false;panel.classList.add('collapsed');}mode=event.data.mode;context();}
   if(event.data?.type==='flightline:stage'){stage=event.data.stage;context();}
-  if(event.data?.type==='flightline:focus-dock'){points=[];structures=[];targets=[];route=[];allPoints=[];allStructures=[];allTargets=[];allRoute=[];context();}
+  if(event.data?.type==='flightline:focus-dock'){profileSelected=false;panel.classList.add('collapsed');points=[];structures=[];targets=[];route=[];allPoints=[];allStructures=[];allTargets=[];allRoute=[];context();}
   if(event.data?.type==='flightline:inspection'&&Array.isArray(event.data.features)){
    route=event.data.features.find((f:any)=>f.properties?.layer==='draft_route')?.geometry?.coordinates??[];
    targets=event.data.features.filter((f:any)=>f.properties?.layer==='phase_target');
    const photos=event.data.features.filter((f:any)=>f.geometry?.type==='Point'&&f.properties?.layer==='photo');
    structures=event.data.features.filter((f:any)=>f.geometry?.type==='Point'&&['structure','station_shield_structure'].includes(f.properties?.layer)).map((f:any)=>f.properties.layer==='station_shield_structure'?{...f,properties:{...f.properties,STRUCTURE_NUMBER:f.properties.structure,tower_height_above_takeoff_m:f.properties.height_above_takeoff_m}}:f).sort((a:any,b:any)=>Number(a.properties.STRUCTURE_NUMBER)-Number(b.properties.STRUCTURE_NUMBER));
    if(!photos.length&&!structures.length){points=[];context();return;}
+   if(event.data.profileRequested||photos.length>0)profileSelected=true;
    const changed=JSON.stringify(photos)!==JSON.stringify(points);points=photos;if(changed)index=0;
    context();if(mode!=='dock'||stage!=='planning')return;
-   panel.classList.remove('collapsed','asset-profile-mode');collapse.textContent='Hide profile';title.textContent='Skydio Dock · mission draft';
+   panel.classList.remove('asset-profile-mode');if(profileSelected){panel.classList.remove('collapsed');collapse.textContent='Hide profile';}else panel.classList.add('collapsed');title.textContent='Skydio Dock · mission draft';
    body.querySelector('.dock-profile-summary')!.textContent=points.length?`Line profile · ${structures.length} structures · ${points.length} captures`:`Line profile · ${structures.length} structures · modeled heights · no photo mission required`;
    allPoints=points;allStructures=structures;allTargets=targets;allRoute=route;setLevel(level);
   }

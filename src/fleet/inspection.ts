@@ -1,3 +1,4 @@
+import {dockLive} from './dock-live';
 import {notamLayer} from './notam-layer';
 import {dockAssets} from './dock-assets';
 import {planningAirports} from './planning-airports';
@@ -106,6 +107,7 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
  const aepLines=aepNetwork(scene,banner,network.origin);
  const airportsLayer=planningAirports(scene,host,network.origin);
  const faaNotams=notamLayer(scene,host,network.origin,points=>{if(!points.length)return;const box=new THREE.Box3().setFromPoints(points),target=box.getCenter(new THREE.Vector3()),distance=Math.max(600,box.getSize(new THREE.Vector3()).length()*1.8);stopTracking();transition={target,position:target.clone().add(new THREE.Vector3(0,1,.55).normalize().multiplyScalar(distance))};});
+ const liveDock=dockLive(scene,host,network.origin,point=>{stopTracking();const offset=camera.position.clone().sub(controls.target);controls.target.copy(point);if(offset.length()<100||offset.length()>1500)offset.set(0,300,200);camera.position.copy(point).add(offset);});
  const dockCircuits=dockAssets(scene,host,network.origin,points=>{if(!points.length)return;const bounds=new THREE.Box3().setFromPoints(points);const target=bounds.getCenter(new THREE.Vector3()),distance=Math.max(200,bounds.getSize(new THREE.Vector3()).length()*1.8);stopTracking();transition={target,position:target.clone().add(new THREE.Vector3(0,1,.55).normalize().multiplyScalar(distance))};});
  let workspaceInitialized=false;
  let workspaceFlight:{start:number;from:THREE.Vector3;target:THREE.Vector3;direction:THREE.Vector3;fromDistance:number;distance:number}|undefined;
@@ -233,8 +235,8 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
  const speed=host.querySelector('#inspect-rate') as HTMLSelectElement;(speed.closest('label') as HTMLElement).hidden=true;speed.innerHTML='<option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="60">60×</option><option value="600">600×</option>';speed.value=String(worldData.fleetState?.().rate||5);speed.onchange=()=>worldData.setFleetRate?.(Number(speed.value));
  }
  let lastVehicleDistance=-1;
- const clock=new THREE.Clock();let frame=0,lastText=0;
- function tick(){if(disposed)return;frame=requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.1);if(running){elapsed+=dt*rate;}if(running&&!worldData){progress=Math.min(pathLength,progress+dt*rate*mph*.44704);if(progress===pathLength){running=false;host.querySelector('#inspect-play')!.textContent='Landed · restart';}}
+ const clock=new THREE.Clock();let frame=0,lastText=0,lastRenderedFrame=0,rendererWidth=0,rendererHeight=0;
+ function tick(){if(disposed)return;frame=requestAnimationFrame(tick);if(document.hidden){clock.getDelta();return;}const now=performance.now();if(host.dataset.workspaceMode!=='fixed'&&now-lastRenderedFrame<33)return;lastRenderedFrame=now;const dt=Math.min(clock.getDelta(),.1);if(running){elapsed+=dt*rate;}if(running&&!worldData){progress=Math.min(pathLength,progress+dt*rate*mph*.44704);if(progress===pathLength){running=false;host.querySelector('#inspect-play')!.textContent='Landed · restart';}}
  (host.querySelector('#demo-return') as HTMLButtonElement).disabled=returning||progress<=0||progress>=pathLength;
  const vehicle=worldData?.fleet?.().find(v=>v.id===worldData.activeVehicle);
  if(vehicle){mph=vehicle.speedMph;if(vehicle.distanceKm<lastVehicleDistance){resetCapture();sensors.clear();}lastVehicleDistance=vehicle.distanceKm;}
@@ -246,13 +248,14 @@ export function inspection(host:HTMLElement,line:PowerLine,worldData?:WorldData)
 
 p.y=Math.max(1.5,p.y);plane.position.copy(p);const bank=THREE.MathUtils.lerp(plane.rotation.x,vehicle?.bank||0,Math.min(1,dt*3));plane.rotation.set(bank,-Math.atan2(tangent.z,tangent.x),Math.asin(tangent.y));
  if(vehicle?.inspectionPass&&vehicle.inspectionPass!==capturePass){captured.clear();activeKey='';locked=false;capturePass=vehicle.inspectionPass;}
- if(running&&p.y>5&&(!vehicle||(vehicle.stage==='Inspecting'&&!vehicle.turning))&&(host.querySelector('#show-lidar') as HTMLInputElement).checked){for(let i=0;i<network.towers.length-1;i++){
+ if(host.dataset.workspaceMode!=='dock'&&running&&p.y>5&&(!vehicle||(vehicle.stage==='Inspecting'&&!vehicle.turning))&&(host.querySelector('#show-lidar') as HTMLInputElement).checked){for(let i=0;i<network.towers.length-1;i++){
  const a=new THREE.Vector3(...network.towers[i].position),b=new THREE.Vector3(...network.towers[i+1].position),d=b.clone().sub(a);d.y=0;const length=d.length(),q=p.clone().sub(a);q.y=0;const along=q.dot(d)/(length||1),lateral=q.clone().addScaledVector(d,-along/(length||1)).length();
  const time=vehicle?.timeline.seconds??elapsed;spanCoverage.observe(i,along,length,lateral,time);if(spanCoverage.complete(i,time))scannedSpans.add(i);
  }}
  const flightStage=vehicle?(vehicle.stage==='Inspecting'?(vehicle.turning?'TURNING · CAPTURE PAUSED':'INSPECTING'):vehicle.stage.toUpperCase()):returning?(pathLength-progress<250?'LANDING AT LAUNCH':'RETURNING TO LAUNCH'):progress<250?'LAUNCH':progress<900?'CLIMB':pathLength-progress<250?'LANDING ROLL':pathLength-progress<900?'APPROACH':'INSPECTING';
  // Pre-position on known forward assets even outside exposure range or during turns.
- const aimingAllowed=flightStage==='INSPECTING'||(acquisitionMode==='known'&&flightStage==='TURNING · CAPTURE PAUSED');
+ const simulationVisible=host.dataset.workspaceMode!=='dock';
+ const aimingAllowed=simulationVisible&&(flightStage==='INSPECTING'||(acquisitionMode==='known'&&flightStage==='TURNING · CAPTURE PAUSED'));
  let idx=-1,best=Infinity,attachmentIndex=-1;
  if(aimingAllowed)network.towers.forEach((tower,i)=>{
  // A full-height profile always precedes the selected phase close-ups.
@@ -291,7 +294,7 @@ p.y=Math.max(1.5,p.y);plane.position.copy(p);const bank=THREE.MathUtils.lerp(pla
  if(workspaceFlight){const flight=workspaceFlight,t=Math.min(1,(performance.now()-flight.start)/1400),e=easeCamera(t);controls.target.lerpVectors(flight.from,flight.target,e);const distance=Math.exp(Math.log(Math.max(5,flight.fromDistance))*(1-e)+Math.log(flight.distance)*e);camera.position.copy(controls.target).addScaledVector(flight.direction,distance);if(t===1){workspaceFlight=undefined;controls.enableDamping=true;}}
  if(transition){const alpha=1-Math.exp(-dt*6);camera.position.lerp(transition.position,alpha);controls.target.lerp(transition.target,alpha);if(camera.position.distanceTo(transition.position)<1)transition=undefined;}
  if(followedVehicle&&world&&worldData){const vehicle=worldData.fleet?.().find(v=>v.id===followedVehicle);if(vehicle){const vp=world.project(vehicle.coord,vehicle.altitude);track(vp,dt);}}
- camera.far=Math.max(2000000,camera.position.distanceTo(controls.target)*12);camera.near=Math.max(.1,camera.position.distanceTo(controls.target)/100000);controls.update();world?.update(camera,host.dataset.airportsVisible==='true');workspace.update();dockCircuits.update(camera);baseLayer.update(camera,controls.target);osmLayer.update(controls.target);
+ camera.far=Math.max(2000000,camera.position.distanceTo(controls.target)*12);camera.near=Math.max(.1,camera.position.distanceTo(controls.target)/100000);controls.update();world?.update(camera,host.dataset.airportsVisible==='true');workspace.update();dockCircuits.update(camera);liveDock.update(camera);baseLayer.update(camera,controls.target);osmLayer.update(controls.target);
  const simDt=running?dt*rate:0;
  // Rate-limited optics: overview frames the entire structure with margin, then zooms into attachments.
  const frameHalfHeight=profile?Math.max(network.towers[idx].height*.7,18):4;
@@ -339,6 +342,7 @@ EO profile provisional · timing assumptions · simulation seconds (${rate}×)`;
  const history=host.querySelector('#camera-history')!;const historyText=shotLog.join('\n');if(history.textContent!==historyText)history.textContent=historyText;
  const attribute=aim.geometry.getAttribute('position') as THREE.BufferAttribute;attribute.setXYZ(0,p.x,p.y,p.z);attribute.setXYZ(1,target.x,target.y,target.z);attribute.needsUpdate=true;aim.geometry.computeBoundingSphere();
  gimbal.aspect=16/9;gimbal.updateProjectionMatrix();scene.updateMatrixWorld(true);
+ if(simulationVisible){
  shield.update(p,!!vehicle?.turning,!!vehicle&&!vehicle.done,performance.now());
  recordedLidar?.update(worldData?.fleet?.().find(v=>v.osmWay===179559746));
  if(review)exposures.update(review.captureScope());notices.update();traffic.update(performance.now(),controls.target,camera);contingency?.update(dt);
@@ -346,7 +350,8 @@ EO profile provisional · timing assumptions · simulation seconds (${rate}×)`;
  canopy?.update(vehicle,p,tangent,performance.now());
  sensors.update(gimbal,p,tangent,range,plane.visible&&p.y>5,running&&flightStage==='INSPECTING',elapsed,(host.querySelector('#show-camera-fov') as HTMLInputElement).checked,(host.querySelector('#show-lidar') as HTMLInputElement).checked);
  const lidar=sensors.density();host.querySelector('#lidar-density')!.textContent=` Modeled: ${lidar.density.toFixed(1)} pts/m² · ${Math.round(lidar.requiredRate).toLocaleString()} pulses/s required · preview max 3,000.`;
- const w=canvasHost.clientWidth,h=canvasHost.clientHeight,split=cameraOpen&&running&&!returning&&!vehicle?.done,mapWidth=split?Math.floor(w/2):w;canvasHost.classList.toggle('camera-split',split);mapSurface.style.width=mapWidth+'px';canvasHost.style.setProperty('--map-width',mapWidth+'px');renderer.setSize(w,h,false);camera.aspect=mapWidth/h;camera.updateProjectionMatrix();camera.updateMatrixWorld();panel?.update(camera,performance.now());renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.clear();renderer.setViewport(0,0,mapWidth,h);renderer.render(scene,camera);timeline?.update(performance.now());review?.update(camera,performance.now());
+ }else{sensors.clear();}
+ const w=canvasHost.clientWidth,h=canvasHost.clientHeight,split=host.dataset.workspaceMode!=='dock'&&cameraOpen&&running&&!returning&&!vehicle?.done,mapWidth=split?Math.floor(w/2):w;canvasHost.classList.toggle('camera-split',split);mapSurface.style.width=mapWidth+'px';canvasHost.style.setProperty('--map-width',mapWidth+'px');if(w!==rendererWidth||h!==rendererHeight){renderer.setSize(w,h,false);rendererWidth=w;rendererHeight=h;}camera.aspect=mapWidth/h;camera.updateProjectionMatrix();camera.updateMatrixWorld();panel?.update(camera,performance.now());renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.clear();renderer.setViewport(0,0,mapWidth,h);renderer.render(scene,camera);timeline?.update(performance.now());review?.update(camera,performance.now());
  canvasHost.classList.toggle('mission-idle',!split);targetMarker.visible=running&&hasTarget;aim.visible=running&&hasTarget;
  if(split){const pane=w-mapWidth,iw=Math.min(pane,Math.max(1,h)*16/9),ih=iw*9/16,ix=mapWidth+(pane-iw)/2,iy=(h-ih)/2;gimbal.aspect=16/9;gimbal.updateProjectionMatrix();renderer.setScissorTest(true);renderer.setScissor(ix,iy,iw,ih);renderer.setViewport(ix,iy,iw,ih);renderer.clear();renderer.render(scene,gimbal);renderer.setScissorTest(false);}
 
@@ -354,5 +359,5 @@ EO profile provisional · timing assumptions · simulation seconds (${rate}×)`;
  }
  if(window.parent===window)view('ohio');if(transition){camera.position.copy(transition.position);controls.target.copy(transition.target);transition=undefined;}
  if(worldData?.activeVehicle)fitMission();
- tick();return {pack:network.pack,view,dispose(){disposed=true;cancelAnimationFrame(frame);workspace.dispose();aepLines.dispose();airportsLayer.dispose();faaNotams.dispose();dockCircuits.dispose();exposures.dispose();hazards.dispose();notices.dispose();shield.dispose();review?.dispose();contingency?.dispose();traffic.dispose();faults?.dispose();canopy?.dispose();timeline?.dispose();panel?.dispose();baseLayer.dispose();world?.dispose();osmLayer.dispose();controls.dispose();scene.traverse(obj=>{const o=obj as THREE.Mesh;if(o.geometry)o.geometry.dispose();if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});renderer.dispose();host.innerHTML='';}};
+ tick();return {pack:network.pack,view,dispose(){disposed=true;cancelAnimationFrame(frame);workspace.dispose();aepLines.dispose();airportsLayer.dispose();faaNotams.dispose();dockCircuits.dispose();liveDock.dispose();exposures.dispose();hazards.dispose();notices.dispose();shield.dispose();review?.dispose();contingency?.dispose();traffic.dispose();faults?.dispose();canopy?.dispose();timeline?.dispose();panel?.dispose();baseLayer.dispose();world?.dispose();osmLayer.dispose();controls.dispose();scene.traverse(obj=>{const o=obj as THREE.Mesh;if(o.geometry)o.geometry.dispose();if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});renderer.dispose();host.innerHTML='';}};
 }
